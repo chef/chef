@@ -37,8 +37,8 @@ builder-to-testers-map:
   #   - el-7-ppc64
   # el-7-ppc64le:
   #   - el-7-ppc64le
-  # el-7-s390x:
-  #   - el-7-s390x
+  # Re-enable after native EL 8 and SLES 15 s390x builders are provisioned: CHEF-45690.
+  # el-8-s390x:
   #   - el-8-s390x
   el-7-x86_64:
     - el-7-x86_64
@@ -61,8 +61,9 @@ builder-to-testers-map:
     - rocky-8-x86_64
   rocky-9-x86_64:
     - rocky-9-x86_64
-  sles-12-s390x:
-    - sles-15-s390x
+  # Re-enable after native EL 8 and SLES 15 s390x builders are provisioned: CHEF-45690.
+  # sles-15-s390x:
+  #   - sles-15-s390x
   sles-12-x86_64:
     - sles-12-x86_64
     - sles-15-x86_64

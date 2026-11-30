@@ -24,7 +24,9 @@ fi
 # array of all esoteric platforms in the format test-platform:build-platform
 esoteric_platforms=(
   # "aix-7.1-powerpc:aix-7.1-powerpc" "aix-7.2-powerpc:aix-7.1-powerpc" "aix-7.3-powerpc:aix-7.1-powerpc"
-  "el-8-s390x:el-7-s390x" "freebsd-13-amd64:freebsd-13-amd64" "mac_os_x-13-arm64:mac_os_x-13-arm64" "mac_os_x-14-arm64:mac_os_x-13-arm64" "solaris2-5.11-i386:solaris2-5.11-i386" "solaris2-5.11-sparc:solaris2-5.11-sparc" "sles-12-x86_64:sles-12-x86_64" "sles-15-s390x:sles-12-s390x"
+  # Re-enable after native EL 8 and SLES 15 s390x builders are provisioned: CHEF-45690.
+  # "el-8-s390x:el-8-s390x" "sles-15-s390x:sles-15-s390x"
+  "freebsd-13-amd64:freebsd-13-amd64" "mac_os_x-13-arm64:mac_os_x-13-arm64" "mac_os_x-14-arm64:mac_os_x-13-arm64" "solaris2-5.11-i386:solaris2-5.11-i386" "solaris2-5.11-sparc:solaris2-5.11-sparc" "sles-12-x86_64:sles-12-x86_64"
 )
 
 omnibus_build_platforms=()
