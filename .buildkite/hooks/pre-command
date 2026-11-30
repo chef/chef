@@ -66,24 +66,34 @@ if [[ "$BUILDKITE_BRANCH" != "main" ]]; then
   fi
 fi
 
-# For AIX builds, patch the root Gemfile.lock in-place so that pure-Ruby gem
-# version lines match the AIX-compatible versions from Gemfile-aix.lock.
+# For AIX and SLES 12 builds, patch the root Gemfile.lock in-place so that
+# pure-Ruby gem version lines match their platform-specific lock.
 #
 # The AIX omnibus toolchain ships Ruby 3.0; some gems in the main lockfile
 # require Ruby >= 3.1.  omnibus/Gemfile.lock is committed with AIX-compatible
 # pure-Ruby versions already patched (Windows platform-variant entries are kept
-# at their original versions), so only the root lockfile needs runtime patching.
+# at their original versions). SLES 12 requires ffi 1.16.3 because 1.17.4
+# requires GLIBC_2.27. Both overlays leave other platform builds unchanged.
 #
 # The surgical sed only touches pure-version spec lines (digits+dots, no
 # platform suffix like -x64-mingw-ucrt) to preserve Windows variants that
 # Bundler's deployment-mode completeness check requires.
+platform_lock=""
 if [[ "${BUILDKITE_LABEL:-}" =~ aix ]]; then
-  while IFS= read -r aix_line; do
-    gem_name=$(echo "$aix_line" | sed 's/^    \([^ ]*\) .*/\1/')
-    aix_ver=$(echo "$aix_line" | sed 's/.*(\([^)]*\))/\1/')
+  platform_lock=Gemfile-aix.lock
+elif [[ "${BUILDKITE_LABEL:-}" =~ sles-12 ]]; then
+  version=$(cat VERSION)
+  sed "s|<%= version %>|${version}|g" Gemfile-sles12.lock.erb > Gemfile-sles12.lock
+  platform_lock=Gemfile-sles12.lock
+fi
+
+if [[ -n "$platform_lock" ]]; then
+  while IFS= read -r lock_line; do
+    gem_name=$(echo "$lock_line" | sed 's/^    \([^ ]*\) .*/\1/')
+    lock_ver=$(echo "$lock_line" | sed 's/.*(\([^)]*\))/\1/')
     esc_gem=$(printf '%s' "$gem_name" | sed 's/[].[\+^$()|{}/\\*?]/\\&/g')
-    sed -i "s/^\(    ${esc_gem} \)([0-9][0-9.]*)$/\1(${aix_ver})/" Gemfile.lock
-  done < <(grep '^    [a-z][a-z0-9_-]* ([0-9][0-9.]*)$' Gemfile-aix.lock)
+    sed -i "s/^\(    ${esc_gem} \)([0-9][0-9.]*)$/\1(${lock_ver})/" Gemfile.lock
+  done < <(grep '^    [a-z][a-z0-9_-]* ([0-9][0-9.]*)$' "$platform_lock")
 fi
 
 # For AIX build and test steps, pre-clean any dirty installp state on the remote

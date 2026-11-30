@@ -5,8 +5,8 @@ updates:
     schedule:
       interval: "daily"
     ignore:
-      # Keep ffi below 1.17 for SLES 12.5: ffi 1.17.4 requires GLIBC_2.27.
-      # Gemfile caps ffi at 1.16.3; see: https://github.com/chef/chef/pull/16163
+      # SLES 12.5 uses a separate lock with ffi 1.16.3; ffi 1.17.4 requires GLIBC_2.27.
+      # See: https://github.com/chef/chef/pull/16163
       # ponytail: revisit when SLES 12.5 is retired or ffi has a compatible binary
       - dependency-name: "ffi"
         versions: [">= 1.17.0"]
