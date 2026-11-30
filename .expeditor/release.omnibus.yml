@@ -28,12 +28,7 @@ builder-to-testers-map:
   el-7-aarch64:
     - el-7-aarch64
     - amazon-2-aarch64
-  el-7-ppc64:
-    - el-7-ppc64
-  el-7-ppc64le:
-    - el-7-ppc64le
   el-7-s390x:
-    - el-7-s390x
     - el-8-s390x
   el-7-x86_64:
     - el-7-x86_64
@@ -60,7 +55,6 @@ builder-to-testers-map:
   rocky-9-x86_64:
     - rocky-9-x86_64  
   sles-12-s390x:
-    - sles-12-s390x
     - sles-15-s390x
   sles-12-x86_64:
     - sles-12-x86_64
