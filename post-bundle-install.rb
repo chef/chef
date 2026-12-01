@@ -31,7 +31,10 @@ Dir["#{gem_home}/bundler/gems/*"].each do |gempath|
     # the wrong gem version with different dependency constraints (e.g. rest-client on
     # rubygems.org requires http-accept >= 1.7.0, < 2.0 instead of ~> 2.1.0).
     # Use --ignore-dependencies on AIX since all deps are already installed by bundle install.
-    install_flags = RUBY_PLATFORM.include?("aix") ? "--ignore-dependencies --no-document" : "--conservative --minimal-deps --no-document"
+    # Ohai's dependencies are already bundled; resolving them again on SLES 12
+    # installs an incompatible ffi and produces conflicting AppBundler pins.
+    skip_dependencies = RUBY_PLATFORM.include?("aix") || (gem_name == "ohai" && ENV.fetch("BUILDKITE_LABEL", "").include?("sles-12"))
+    install_flags = skip_dependencies ? "--ignore-dependencies --no-document" : "--conservative --minimal-deps --no-document"
     system("gem install #{gem_name}*.gem #{install_flags}") or raise "gem install failed"
   end
 end
