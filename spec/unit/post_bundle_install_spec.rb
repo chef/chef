@@ -23,11 +23,19 @@ describe "post-bundle-install" do
         FileUtils.mkdir_p([File.join(repo, "gems"), home, git_gem, bin])
         File.write(File.join(home, ".gemrc"), ":sources:\n- file://#{repo}\n")
         File.write(File.join(bin, "gem"), <<~SH)
-        #!/bin/sh
-        if [ "$1" = info ]; then exit 0; fi
-        exec "#{File.join(File.dirname(RbConfig.ruby), "gem")}" "$@"
-      SH
+          #!/bin/sh
+          if [ "$1" = info ]; then exit 0; fi
+          exec "#{File.join(File.dirname(RbConfig.ruby), "gem")}" "$@"
+        SH
         FileUtils.chmod(0o755, File.join(bin, "gem"))
+
+        # RubyGems needs URI even when packaging has replaced its default gem.
+        uri = Gem::Specification.find_by_name("uri")
+        unless uri.default_gem?
+          FileUtils.mkdir_p([File.join(gem_home, "gems"), File.join(gem_home, "specifications")])
+          FileUtils.ln_s(uri.full_gem_path, File.join(gem_home, "gems", uri.full_name))
+          File.write(File.join(gem_home, "specifications", "#{uri.full_name}.gemspec"), uri.to_ruby)
+        end
 
         build_gem = lambda do |name, version, dependencies, platform|
           spec = Gem::Specification.new do |s|
@@ -56,16 +64,16 @@ describe "post-bundle-install" do
           Zlib::GzipWriter.open(File.join(repo, "#{name}.4.8.gz")) { |file| file.write(Marshal.dump(entries)) }
         end
         File.write(File.join(git_gem, "ohai.gemspec"), <<~GEMSPEC)
-        Gem::Specification.new do |s|
-          s.name = "ohai"
-          s.version = "18.2.20"
-          s.summary = "Fixture"
-          s.authors = ["Chef"]
-          s.files = []
-          s.add_runtime_dependency "ffi", "~> 1.9"
-          s.add_runtime_dependency "chef-config", ">= 14.12", "< 19"
-        end
-      GEMSPEC
+          Gem::Specification.new do |s|
+            s.name = "ohai"
+            s.version = "18.2.20"
+            s.summary = "Fixture"
+            s.authors = ["Chef"]
+            s.files = []
+            s.add_runtime_dependency "ffi", "~> 1.9"
+            s.add_runtime_dependency "chef-config", ">= 14.12", "< 19"
+          end
+        GEMSPEC
 
         env = {
           "HOME" => home,
