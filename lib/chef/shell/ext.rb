@@ -36,7 +36,16 @@ module Shell
     # These objects are extended with this module.
     module ObjectCoreExtensions
 
+      # IRB 1.14+ no longer defines a +jobs+ method on main (multi-irb commands
+      # are deprecated), so go to the job manager directly. Requiring it here
+      # keeps the load lazy, as IRB breaks if IRB::JobManager is defined early.
+      def irb_job_manager
+        require "irb/ext/multi-irb" unless IRB.respond_to?(:JobManager)
+        IRB.JobManager
+      end
+
       def ensure_session_select_defined
+        jobs = irb_job_manager
         # irb breaks if you prematurely define IRB::JobManager
         # so these methods need to be defined at the latest possible time.
         unless jobs.respond_to?(:select_session_by_context)
@@ -59,10 +68,11 @@ module Shell
 
       def find_or_create_session_for(context_obj)
         ensure_session_select_defined
-        if subsession = jobs.select_shell_session(context_obj)
-          jobs.switch(subsession)
+        if subsession = irb_job_manager.select_shell_session(context_obj)
+          irb_job_manager.switch(subsession)
         else
-          irb(context_obj) # rubocop: disable Lint/Debugger
+          irb_job_manager # ensure multi-irb is loaded
+          IRB.irb(nil, context_obj) # rubocop: disable Lint/Debugger
         end
       end
 
