@@ -17,14 +17,14 @@ export PLAN='chef-infra-client'
 export CHEF_LICENSE="accept-no-persist"
 export HAB_LICENSE="accept-no-persist"
 export HAB_NONINTERACTIVE="true"
-export HAB_BLDR_CHANNEL="base-2025"
+export HAB_BLDR_CHANNEL="base-20261130"
 
 echo "--- :key: Downloading origin keys"
 hab origin key download "$HAB_ORIGIN"
 hab origin key download "$HAB_ORIGIN" --secret
 
 echo "--- Building Chef Infra Client package"
-hab pkg build . --refresh-channel base-2025 || error 'unable to build'
+hab pkg build . --refresh-channel base-20261130 || error 'unable to build'
 
 git config --global --add safe.directory /workdir
 
