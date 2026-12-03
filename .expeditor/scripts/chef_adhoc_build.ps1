@@ -16,7 +16,9 @@ $env:PLAN = 'chef-infra-client'
 $env:CHEF_LICENSE = "accept-no-persist"
 $env:HAB_LICENSE = "accept-no-persist"
 $env:HAB_NONINTERACTIVE = "true"
-$env:HAB_BLDR_CHANNEL = "base-2025"
+$env:HAB_BLDR_CHANNEL = "base-20261130"
+$env:HAB_STUDIO_SECRET_HAB_REFRESH_CHANNEL = "base-20261130"
+$env:HAB_STUDIO_SECRET_HAB_FALLBACK_CHANNEL = "base-2025"
 $env:HAB_CACHE_KEY_PATH = "C:\Users\buildkite-agent\.hab\cache\keys"
 
 Write-Host "--- :key: Downloading origin keys"
@@ -59,7 +61,6 @@ Write-Host "Found public key: $($publicKey.Name)"
 Write-Host "Origin keys downloaded and cached successfully"
 
 Write-Host "--- Building Chef Infra Client package"
-$env:HAB_REFRESH_CHANNEL = "base-2025"
 
 # Ensure Habitat cache directories exist before building.
 # hab-studio on Windows creates junction links to these paths and fails if they are missing.
