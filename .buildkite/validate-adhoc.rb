@@ -5,7 +5,6 @@ require 'time'
 
 targets = [
   "amazon-2:centos-7",
-  "centos-7:centos-7",
   "rhel-9:rhel-9",
   "debian-9:debian-9",
   "debian-10:debian-9",
@@ -19,7 +18,6 @@ targets = [
 
 arm_targets = [
   "amazon-2-aarch64:centos-7",
-  "centos-7-aarch64:centos-7",
   "rhel-9-aarch64:rhel-9",
   "debian-10-aarch64:debian-9",
   "debian-11-aarch64:debian-9",
