@@ -1,17 +1,18 @@
 <!-- usage documentation: http://expeditor-docs.es.chef.io/configuration/changelog/ -->
 This changelog lists individual merged pull requests to Chef Infra Client and geared towards developers. For a list of significant changes per release see the [Chef Infra Client Release Notes](https://docs.chef.io/release_notes_client/).
 
-<!-- latest_release 19.5.20 -->
-## [v19.5.20](https://github.com/chef/chef/tree/v19.5.20) (2026-11-30)
+<!-- latest_release 19.5.21 -->
+## [v19.5.21](https://github.com/chef/chef/tree/v19.5.21) (2026-12-03)
 
 #### Merged Pull Requests
-- Fix cron Target Mode FakeShellOut API incompatibilities on Solaris target mode [#16566](https://github.com/chef/chef/pull/16566) ([neha-p6](https://github.com/neha-p6))
+- Bump webmock from 3.34.0 to 4.0.0 [#16576](https://github.com/chef/chef/pull/16576) ([dependabot[bot]](https://github.com/dependabot[bot]))
 <!-- latest_release -->
 
 <!-- release_rollup since=19.4.46 -->
 ### Changes not yet released to stable
 
 #### Merged Pull Requests
+- Bump webmock from 3.34.0 to 4.0.0 [#16576](https://github.com/chef/chef/pull/16576) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 19.5.21 -->
 - Fix cron Target Mode FakeShellOut API incompatibilities on Solaris target mode [#16566](https://github.com/chef/chef/pull/16566) ([neha-p6](https://github.com/neha-p6)) <!-- 19.5.20 -->
 - CHEF-37827: Port Chocolatey registration recovery [#16555](https://github.com/chef/chef/pull/16555) ([tpowell-progress](https://github.com/tpowell-progress)) <!-- 19.5.19 -->
 - Load rubyzip only when the chocolatey provider reads a nupkg [#16536](https://github.com/chef/chef/pull/16536) ([tas50](https://github.com/tas50)) <!-- 19.5.18 -->
