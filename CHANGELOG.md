@@ -1,17 +1,18 @@
 <!-- usage documentation: http://expeditor-docs.es.chef.io/configuration/changelog/ -->
 This changelog lists individual merged pull requests to Chef Infra Client and geared towards developers. For a list of significant changes per release see the [Chef Infra Client Release Notes](https://docs.chef.io/release_notes_client/).
 
-<!-- latest_release 18.11.41 -->
-## [v18.11.41](https://github.com/chef/chef/tree/v18.11.41) (2026-12-03)
+<!-- latest_release 18.11.42 -->
+## [v18.11.42](https://github.com/chef/chef/tree/v18.11.42) (2026-12-03)
 
 #### Merged Pull Requests
-- Bump zlib from 3.2.4 to 3.3.0 [#16572](https://github.com/chef/chef/pull/16572) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- Bump net-sftp from 4.1.1 to 4.2.0 [#16568](https://github.com/chef/chef/pull/16568) ([dependabot[bot]](https://github.com/dependabot[bot]))
 <!-- latest_release -->
 
 <!-- release_rollup since=18.11.11 -->
 ### Changes not yet released to stable
 
 #### Merged Pull Requests
+- Bump net-sftp from 4.1.1 to 4.2.0 [#16568](https://github.com/chef/chef/pull/16568) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.42 -->
 - Bump zlib from 3.2.4 to 3.3.0 [#16572](https://github.com/chef/chef/pull/16572) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.41 -->
 - CHEF-37827: Harden Chef 18 Chocolatey recovery [#16556](https://github.com/chef/chef/pull/16556) ([tpowell-progress](https://github.com/tpowell-progress)) <!-- 18.11.40 -->
 - Bump webmock from 3.34.0 to 3.36.0 [#16552](https://github.com/chef/chef/pull/16552) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.39 -->
