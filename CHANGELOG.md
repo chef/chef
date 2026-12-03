@@ -1,17 +1,31 @@
 <!-- usage documentation: http://expeditor-docs.es.chef.io/configuration/changelog/ -->
 This changelog lists individual merged pull requests to Chef Infra Client and geared towards developers. For a list of significant changes per release see the [Chef Infra Client Release Notes](https://docs.chef.io/release_notes_client/).
 
-<!-- latest_release 18.11.26 -->
-## [v18.11.26](https://github.com/chef/chef/tree/v18.11.26) (2026-09-30)
+<!-- latest_release 18.11.40 -->
+## [v18.11.40](https://github.com/chef/chef/tree/v18.11.40) (2026-11-25)
 
 #### Merged Pull Requests
-- CHEF-38501: Fix ArgumentError when dsc_resource sets sensitive true (chef-18 backport) [#16391](https://github.com/chef/chef/pull/16391) ([neha-p6](https://github.com/neha-p6))
+- CHEF-37827: Harden Chef 18 Chocolatey recovery [#16556](https://github.com/chef/chef/pull/16556) ([tpowell-progress](https://github.com/tpowell-progress))
 <!-- latest_release -->
 
 <!-- release_rollup since=18.11.11 -->
 ### Changes not yet released to stable
 
 #### Merged Pull Requests
+- CHEF-37827: Harden Chef 18 Chocolatey recovery [#16556](https://github.com/chef/chef/pull/16556) ([tpowell-progress](https://github.com/tpowell-progress)) <!-- 18.11.40 -->
+- Bump webmock from 3.34.0 to 3.36.0 [#16552](https://github.com/chef/chef/pull/16552) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.39 -->
+- [Chef18]]CHEF-43947: Remove MSYS brotli from Windows package (CVE-2026-111497) [#16525](https://github.com/chef/chef/pull/16525) ([neha-p6](https://github.com/neha-p6)) <!-- 18.11.38 -->
+- Bump concurrent-ruby from 1.3.7 to 1.3.8 [#16214](https://github.com/chef/chef/pull/16214) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.37 -->
+- Bump corefoundation from 0.3.13 to 0.3.19 [#16166](https://github.com/chef/chef/pull/16166) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.36 -->
+- Bump chef-vault from 4.2.12 to 4.2.16 [#16530](https://github.com/chef/chef/pull/16530) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.35 -->
+- Bump addressable from 2.9.0 to 2.9.2 [#16467](https://github.com/chef/chef/pull/16467) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.34 -->
+- Bump webmock from 3.26.2 to 3.34.0 [#16434](https://github.com/chef/chef/pull/16434) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.33 -->
+- Bump zlib from 3.2.3 to 3.2.4 [#16424](https://github.com/chef/chef/pull/16424) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.32 -->
+- Restore Knife net-ssh upper bound on chef-18 [#16531](https://github.com/chef/chef/pull/16531) ([tpowell-progress](https://github.com/tpowell-progress)) <!-- 18.11.31 -->
+- Bump win32-certstore from 0.6.16 to 0.6.22 [#16474](https://github.com/chef/chef/pull/16474) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.30 -->
+- Bump actions/upload-artifact from 4 to 7 [#16408](https://github.com/chef/chef/pull/16408) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.29 -->
+- [CHEF-37827] Choco installer audit and updates [#16523](https://github.com/chef/chef/pull/16523) ([johnmccrae](https://github.com/johnmccrae)) <!-- 18.11.28 -->
+- Bump net-ssh from 7.3.8 to 7.3.10 [#16484](https://github.com/chef/chef/pull/16484) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.27 -->
 - CHEF-38501: Fix ArgumentError when dsc_resource sets sensitive true (chef-18 backport) [#16391](https://github.com/chef/chef/pull/16391) ([neha-p6](https://github.com/neha-p6)) <!-- 18.11.26 -->
 - Fix macOS CI: remove login true from homebrew_cask to avoid Homebrew setgid SecurityError (chef-18 backport) [#16393](https://github.com/chef/chef/pull/16393) ([neha-p6](https://github.com/neha-p6)) <!-- 18.11.25 -->
 - [chef-18] update sbom generation pipeline [#16378](https://github.com/chef/chef/pull/16378) ([rishichawda](https://github.com/rishichawda)) <!-- 18.11.24 -->
