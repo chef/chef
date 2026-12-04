@@ -40,7 +40,6 @@ jobs:
           - ubuntu-24.04
           - windows-2022
           - windows-2025
-          - macos-15
           - macos-latest
         ruby: ["3.4"]
     runs-on: ${{ matrix.os }}
@@ -200,7 +199,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-latest]
+        os: [macos-latest]
         ruby: ["3.4"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60

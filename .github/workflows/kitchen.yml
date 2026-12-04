@@ -218,7 +218,6 @@ jobs:
       fail-fast: false
       matrix:
         os:
-          - macos-15
           - macos-latest
     runs-on: ${{ matrix.os }}
     env:
