@@ -1,13 +1,7 @@
 require "spec_helper"
 
 describe "openssl checks" do
-  let(:openssl_version_minimum) do
-    if macos?
-      "1.1.1m"
-    else
-      "3.5.8"
-    end
-  end
+  let(:openssl_version_minimum) { "3.5.8" }
 
   %w{version library_version}.each do |method|
     # macOS just picks up its own for some reason, maybe it circumvents a build step
