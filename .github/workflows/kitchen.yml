@@ -44,8 +44,10 @@ jobs:
       CHEF_LICENSE: accept-no-persist
       KITCHEN_LOCAL_YAML: kitchen.exec.windows.yml
       HAB_ORIGIN: gha
-      HAB_BLDR_CHANNEL: base-2025
-      HAB_REFRESH_CHANNEL: base-2025
+      HAB_BLDR_CHANNEL: base-20261130
+      HAB_REFRESH_CHANNEL: base-20261130
+      HAB_STUDIO_SECRET_HAB_REFRESH_CHANNEL: base-20261130
+      HAB_STUDIO_SECRET_HAB_FALLBACK_CHANNEL: base-2025
       HAB_AUTH_TOKEN: ${{ secrets.HAB_AUTH_TOKEN }}
       HAB_LICENSE: accept-no-persist
     steps:
@@ -224,8 +226,10 @@ jobs:
       CHEF_LICENSE_KEY: ${{ secrets.CHEF_LICENSE_KEY }}
       KITCHEN_LOCAL_YAML: kitchen.exec.macos.yml
       HAB_ORIGIN: gha
-      HAB_BLDR_CHANNEL: base-2025
-      HAB_REFRESH_CHANNEL: base-2025
+      HAB_BLDR_CHANNEL: base-20261130
+      HAB_REFRESH_CHANNEL: base-20261130
+      HAB_STUDIO_SECRET_HAB_REFRESH_CHANNEL: base-20261130
+      HAB_STUDIO_SECRET_HAB_FALLBACK_CHANNEL: base-2025
       HAB_AUTH_TOKEN: ${{ secrets.HAB_AUTH_TOKEN }}
       HAB_LICENSE: accept-no-persist
     steps:
@@ -305,8 +309,10 @@ jobs:
       CHEF_LICENSE: accept-no-persist
       KITCHEN_LOCAL_YAML: kitchen.dokken.yml
       HAB_ORIGIN: gha # Set the dummy origin for this Github actions CI flow
-      HAB_BLDR_CHANNEL: base-2025 # Explicitly set the builder channel
-      HAB_REFRESH_CHANNEL: base-2025 # Explicitly set the refresh channel
+      HAB_BLDR_CHANNEL: base-20261130 # Explicitly set the builder channel
+      HAB_REFRESH_CHANNEL: base-20261130 # Explicitly set the refresh channel
+      HAB_STUDIO_SECRET_HAB_REFRESH_CHANNEL: base-20261130
+      HAB_STUDIO_SECRET_HAB_FALLBACK_CHANNEL: base-2025
       HAB_AUTH_TOKEN: ${{ secrets.HAB_AUTH_TOKEN }}
       HAB_LICENSE: accept-no-persist
     steps:
@@ -336,7 +342,11 @@ jobs:
         run: |
           # Move out of default kitchen-tests dir to the repo root
           cd ..
-          hab pkg build .
+          # hab as root reads keys from /hab/cache/keys; the key was generated as the runner user in ~/.hab/cache/keys
+          sudo mkdir -p /hab/cache/keys
+          sudo cp "$HOME"/.hab/cache/keys/* /hab/cache/keys/
+          # hab re-runs itself with 'sudo -E' when not root, which sudo-rs ignores; run as root with an explicit env list instead
+          sudo --preserve-env=HOME,HAB_AUTH_TOKEN,HAB_LICENSE,HAB_ORIGIN,HAB_BLDR_CHANNEL,HAB_REFRESH_CHANNEL,HAB_STUDIO_SECRET_HAB_REFRESH_CHANNEL,HAB_STUDIO_SECRET_HAB_FALLBACK_CHANNEL hab pkg build .
           source ./results/last_build.env
           cp "./results/$pkg_artifact" kitchen-tests/chef-infra-client-latest.hart
       - name: Set up HAB token file # Set up a token file to be mounted inside the dokken container
@@ -384,8 +394,10 @@ jobs:
       CHEF_LICENSE: accept-no-persist
       KITCHEN_LOCAL_YAML: kitchen.dokken.yml
       HAB_ORIGIN: gha
-      HAB_BLDR_CHANNEL: base-2025
-      HAB_REFRESH_CHANNEL: base-2025
+      HAB_BLDR_CHANNEL: base-20261130
+      HAB_REFRESH_CHANNEL: base-20261130
+      HAB_STUDIO_SECRET_HAB_REFRESH_CHANNEL: base-20261130
+      HAB_STUDIO_SECRET_HAB_FALLBACK_CHANNEL: base-2025
       HAB_AUTH_TOKEN: ${{ secrets.HAB_AUTH_TOKEN }}
       HAB_LICENSE: accept-no-persist
     steps:
