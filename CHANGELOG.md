@@ -1,17 +1,18 @@
 <!-- usage documentation: http://expeditor-docs.es.chef.io/configuration/changelog/ -->
 This changelog lists individual merged pull requests to Chef Infra Client and geared towards developers. For a list of significant changes per release see the [Chef Infra Client Release Notes](https://docs.chef.io/release_notes_client/).
 
-<!-- latest_release 19.5.23 -->
-## [v19.5.23](https://github.com/chef/chef/tree/v19.5.23) (2026-12-04)
+<!-- latest_release 19.5.24 -->
+## [v19.5.24](https://github.com/chef/chef/tree/v19.5.24) (2026-12-04)
 
 #### Merged Pull Requests
-- Bump win32-service from 2.3.2 to 2.4.0 [#16254](https://github.com/chef/chef/pull/16254) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- Accept newer OpenSSL versions in integration checks [#16582](https://github.com/chef/chef/pull/16582) ([tpowell-progress](https://github.com/tpowell-progress))
 <!-- latest_release -->
 
 <!-- release_rollup since=19.4.46 -->
 ### Changes not yet released to stable
 
 #### Merged Pull Requests
+- Accept newer OpenSSL versions in integration checks [#16582](https://github.com/chef/chef/pull/16582) ([tpowell-progress](https://github.com/tpowell-progress)) <!-- 19.5.24 -->
 - Bump win32-service from 2.3.2 to 2.4.0 [#16254](https://github.com/chef/chef/pull/16254) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 19.5.23 -->
 - Bump crate-ci/typos from 1.50.2 to 1.52.2 in the all-minor-patch group across 1 directory [#16419](https://github.com/chef/chef/pull/16419) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 19.5.22 -->
 - Bump webmock from 3.34.0 to 4.0.0 [#16576](https://github.com/chef/chef/pull/16576) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 19.5.21 -->
