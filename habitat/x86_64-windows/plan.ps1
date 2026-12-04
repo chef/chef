@@ -1,4 +1,6 @@
-$env:HAB_BLDR_CHANNEL = "base-2025"
+$env:HAB_BLDR_CHANNEL = "base-20261130"
+$env:HAB_STUDIO_SECRET_HAB_REFRESH_CHANNEL = "base-20261130"
+$env:HAB_STUDIO_SECRET_HAB_FALLBACK_CHANNEL = "base-2025"
 $SRC_PATH = (Get-Item "$PLAN_CONTEXT\..\..\").FullName
 $pkg_name="chef-infra-client"
 $pkg_origin="chef"
@@ -124,6 +126,9 @@ function Invoke-Unpack () {
 
 function Invoke-Prepare {
     write-output " ** Start Invoke-Prepare Function"
+    $env:HAB_BLDR_CHANNEL = "base-20261130"
+    $env:HAB_STUDIO_SECRET_HAB_REFRESH_CHANNEL = "base-20261130"
+    $env:HAB_STUDIO_SECRET_HAB_FALLBACK_CHANNEL = "base-2025"
     $env:GEM_HOME = "$pkg_prefix/vendor"
 
     # Ensure Ruby 3.4 can find its gems
