@@ -1,17 +1,18 @@
 <!-- usage documentation: http://expeditor-docs.es.chef.io/configuration/changelog/ -->
 This changelog lists individual merged pull requests to Chef Infra Client and geared towards developers. For a list of significant changes per release see the [Chef Infra Client Release Notes](https://docs.chef.io/release_notes_client/).
 
-<!-- latest_release 19.5.21 -->
-## [v19.5.21](https://github.com/chef/chef/tree/v19.5.21) (2026-12-03)
+<!-- latest_release 19.5.22 -->
+## [v19.5.22](https://github.com/chef/chef/tree/v19.5.22) (2026-12-04)
 
 #### Merged Pull Requests
-- Bump webmock from 3.34.0 to 4.0.0 [#16576](https://github.com/chef/chef/pull/16576) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- Bump crate-ci/typos from 1.50.2 to 1.52.2 in the all-minor-patch group across 1 directory [#16419](https://github.com/chef/chef/pull/16419) ([dependabot[bot]](https://github.com/dependabot[bot]))
 <!-- latest_release -->
 
 <!-- release_rollup since=19.4.46 -->
 ### Changes not yet released to stable
 
 #### Merged Pull Requests
+- Bump crate-ci/typos from 1.50.2 to 1.52.2 in the all-minor-patch group across 1 directory [#16419](https://github.com/chef/chef/pull/16419) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 19.5.22 -->
 - Bump webmock from 3.34.0 to 4.0.0 [#16576](https://github.com/chef/chef/pull/16576) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 19.5.21 -->
 - Fix cron Target Mode FakeShellOut API incompatibilities on Solaris target mode [#16566](https://github.com/chef/chef/pull/16566) ([neha-p6](https://github.com/neha-p6)) <!-- 19.5.20 -->
 - CHEF-37827: Port Chocolatey registration recovery [#16555](https://github.com/chef/chef/pull/16555) ([tpowell-progress](https://github.com/tpowell-progress)) <!-- 19.5.19 -->
