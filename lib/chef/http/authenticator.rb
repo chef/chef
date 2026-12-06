@@ -43,7 +43,13 @@ class Chef
         @sign_request = true
         @signing_key_filename = opts[:signing_key_filename]
         @key = load_signing_key(opts[:signing_key_filename], opts[:raw_key])
-        @auth_credentials = AuthCredentials.new(opts[:client_name], @key, use_ssh_agent: opts[:ssh_agent_signing])
+        # ssh-agent signing is only useful when we hold just the public key.
+        # Always prefer an available private key so keys generated at runtime
+        # (e.g. the client key created during a validatorless bootstrap) are
+        # signed locally instead of being handed to an agent that cannot hold
+        # them.
+        use_ssh_agent = !!opts[:ssh_agent_signing] && !@key.nil? && !@key.private?
+        @auth_credentials = AuthCredentials.new(opts[:client_name], @key, use_ssh_agent: use_ssh_agent)
         @version_class = opts[:version_class]
         @api_version = opts[:api_version]
       end

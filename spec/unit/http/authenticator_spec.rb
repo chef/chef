@@ -243,6 +243,21 @@ describe Chef::HTTP::Authenticator do
         class_instance.handle_request(method, url, headers, data)
       end
     end
+
+    context "when ssh_agent_signing is enabled but the client key contains a private key" do
+      let(:private_key) { File.read(File.join(CHEF_SPEC_DATA, "ssl", "private_key.pem")) }
+
+      let(:class_instance) { Chef::HTTP::Authenticator.new(client_name: "test", raw_key: private_key, ssh_agent_signing: true) }
+
+      it "does not use the ssh-agent" do
+        expect(Mixlib::Authentication::SignedHeaderAuth).to receive(:signing_object).and_wrap_original { |m, *args|
+          m.call(*args).tap do |signing_obj|
+            expect(signing_obj).to receive(:sign).with(instance_of(OpenSSL::PKey::RSA), use_ssh_agent: false).and_return({})
+          end
+        }
+        class_instance.handle_request(method, url, headers, data)
+      end
+    end
   end
 end
 
