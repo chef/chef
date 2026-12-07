@@ -1,4 +1,5 @@
-export HAB_BLDR_CHANNEL="base-test-20261207"
+export HAB_BLDR_CHANNEL="base-2025"
+export HAB_REFRESH_CHANNEL="base-test-20261207"
 SRC_PATH="$(dirname "$(dirname "$PLAN_CONTEXT")")"
 _chef_client_ruby="core/ruby3_4"
 pkg_name="chef-infra-client"
