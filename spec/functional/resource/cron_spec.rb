@@ -18,6 +18,7 @@
 
 require "spec_helper"
 require "chef/mixin/shell_out"
+require "securerandom"
 
 describe Chef::Resource::Cron, :requires_root, :unix_only, :not_macos_gte_11 do
 
@@ -62,10 +63,11 @@ describe Chef::Resource::Cron, :requires_root, :unix_only, :not_macos_gte_11 do
   end
 
   let(:new_resource) do
-    new_resource = Chef::Resource::Cron.new("Chef functional test cron", run_context)
+    test_id = SecureRandom.hex(8)
+    new_resource = Chef::Resource::Cron.new("Chef functional test cron #{test_id}", run_context)
     new_resource.user "root"
     new_resource.minute "0"
-    new_resource.command "/bin/true"
+    new_resource.command "/bin/true chef-functional-test-#{test_id}"
     new_resource
   end
 
