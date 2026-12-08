@@ -1,17 +1,18 @@
 <!-- usage documentation: http://expeditor-docs.es.chef.io/configuration/changelog/ -->
 This changelog lists individual merged pull requests to Chef Infra Client and geared towards developers. For a list of significant changes per release see the [Chef Infra Client Release Notes](https://docs.chef.io/release_notes_client/).
 
-<!-- latest_release 18.11.42 -->
-## [v18.11.42](https://github.com/chef/chef/tree/v18.11.42) (2026-12-03)
+<!-- latest_release 18.11.43 -->
+## [v18.11.43](https://github.com/chef/chef/tree/v18.11.43) (2026-12-08)
 
 #### Merged Pull Requests
-- Bump net-sftp from 4.1.1 to 4.2.0 [#16568](https://github.com/chef/chef/pull/16568) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- CHEF-36711: Re-enable AIX omnibus builds and tests [#16581](https://github.com/chef/chef/pull/16581) ([neha-p6](https://github.com/neha-p6))
 <!-- latest_release -->
 
 <!-- release_rollup since=18.11.11 -->
 ### Changes not yet released to stable
 
 #### Merged Pull Requests
+- CHEF-36711: Re-enable AIX omnibus builds and tests [#16581](https://github.com/chef/chef/pull/16581) ([neha-p6](https://github.com/neha-p6)) <!-- 18.11.43 -->
 - Bump net-sftp from 4.1.1 to 4.2.0 [#16568](https://github.com/chef/chef/pull/16568) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.42 -->
 - Bump zlib from 3.2.4 to 3.3.0 [#16572](https://github.com/chef/chef/pull/16572) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.41 -->
 - CHEF-37827: Harden Chef 18 Chocolatey recovery [#16556](https://github.com/chef/chef/pull/16556) ([tpowell-progress](https://github.com/tpowell-progress)) <!-- 18.11.40 -->
