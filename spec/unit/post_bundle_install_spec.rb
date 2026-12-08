@@ -13,6 +13,8 @@ describe "post-bundle-install" do
   }.each do |label, installs_remote_config|
     it "keeps the bundled ffi version when reinstalling Ohai for #{label}" do
       skip "fixture requires a POSIX shell" if RbConfig::CONFIG["host_os"] =~ /mswin|mingw/
+      # post-bundle-install.rb always uses --ignore-dependencies on AIX, so the SLES 15 dependency-resolving path is not exercised there
+      skip "AIX never resolves Ohai dependencies" if installs_remote_config && RUBY_PLATFORM.include?("aix")
 
       Dir.mktmpdir do |dir|
         repo = File.join(dir, "repository")
