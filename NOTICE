@@ -1,5 +1,5 @@
 ﻿
- Progress Chef Infra Client 19.4.46                                                                    Updated October 2026
+ Progress Chef Infra Client 19.4.46.1                                                                  Updated December 2026
 
  ----------------------------------------------------------------------------------------------------------------------------
  NOTICES REPORT
@@ -67,7 +67,6 @@
   Habitat core_xz | 5.8.3
   JSON for Ruby | 2.21.2
   public_suffix_service | 0.6.20240107
-  reline | 0.6.3
   sslshake | 1.3.1
   vault | 0.20.1
   win32-api | 1.10.1
@@ -123,7 +122,7 @@ Components:
 | bleything's plist 3.7.2                | http://plist.rubyforge.org            | MIT License                              |
 | byebug 13.0.0                          |                                       | BSD 2-clause "Simplified" License        |
 | Chef 18.6.6                            | https://www.chef.io/chef/             | Apache License 2.0                       |
-| Chef 19.3.15                           | https://www.chef.io/chef/             | Apache License 2.0                       |
+| Chef 19.4.46                           | https://www.chef.io/chef/             | Apache License 2.0                       |
 | chef-gyoku 1.5.0                       | https://rubygems.org/gems/chef-gyoku  | MIT License                              |
 | chef-licensing 1.4.1                   | https://github.com/chef/chef-licensin | Apache License 2.0                       |
 |                                        |   g                                   |                                          |
@@ -184,7 +183,7 @@ Components:
 | Habitat core_icu 72.1                  |                                       | ICU License                              |
 | Habitat core_icu 74.2                  |                                       | Unicode License v3                       |
 | Habitat core_less 668                  |                                       | GNU General Public License v3.0 only     |
-| Habitat core_libarchive 3.8.1          |                                       | BSD 3-clause "New" or "Revised" License  |
+| Habitat core_libarchive 3.8.11         |                                       | BSD 3-clause "New" or "Revised" License  |
 | Habitat core_libb2 0.98.1              |                                       | Creative Commons Zero v1.0 Universal     |
 | Habitat core_libcap 2.73               |                                       | BSD 3-clause "New" or "Revised" License  |
 | Habitat core_libffi 3.4.7              |                                       | MIT License                              |
@@ -200,12 +199,12 @@ Components:
 | Habitat core_ncurses 6.5               |                                       | MIT License                              |
 | Habitat core_nss-myhostname 0.3        |                                       | GNU Lesser General Public License v2.1   |
 |                                        |                                       |   only                                   |
-| Habitat core_openssl 3.5.8             |                                       | Apache License 2.0                       |
+| Habitat core_openssl 3.5.10            |                                       | Apache License 2.0                       |
 | Habitat core_pcre2 10.42               |                                       | BSD 3-clause "New" or "Revised" License  |
 | Habitat core_readline 8.2.13           |                                       | GNU General Public License v3.0 only     |
-| Habitat core_ruby3_4 3.4.10            |                                       | BSD 2-clause "Simplified" License        |
+| Habitat core_ruby3_4 3.4.13            |                                       | BSD 2-clause "Simplified" License        |
 | Habitat core_ruby3_4-plus-devkit       |                                       | BSD 2-clause "Simplified" License        |
-|   3.4.10                               |                                       |                                          |
+|   3.4.13                               |                                       |                                          |
 | Habitat core_visual-cpp-redist-2022    |                                       | Microsoft Visual Studio Enterprise       |
 |   14.44.35208.0                        |                                       |   2022, Visual Studio Professional       |
 |                                        |                                       |   2022, and Trial Edition                |
@@ -296,7 +295,7 @@ Components:
 |                                        |   readline                            |                                          |
 | rbs 4.0.3                              | https://github.com/charliesome/rbs    | BSD 2-clause "Simplified" License        |
 | regexp_parser 2.12.0                   | http://github.com/ammar/regexp_parser | MIT License                              |
-| reline 0.6.3                           | https://github.com/ruby/reline        | Ruby License                             |
+| reline 0.6.3                           | https://github.com/ruby/reline        | BSD 2-clause "Simplified" License        |
 | repl_type_completor 0.1.15             | https://github.com/ruby/repl_type_com | MIT License                              |
 |                                        |   pletor                              |                                          |
 | RSpec 3.13.2                           | http://rspec.info/                    | MIT License                              |
@@ -322,12 +321,12 @@ Components:
 | ruby/rexml 3.4.4                       | https://github.com/ruby/rexml         | BSD 2-clause "Simplified" License        |
 | ruby-shadow 3.0.0                      | https://github.com/apalmblad/ruby-sha | The Unlicense                            |
 |                                        |   dow                                 |                                          |
+| Ruby-SOCKSify 1.8.1                    | http://socksify.rubyforge.org/        | BSD 2-clause "Simplified" License        |
 | RubyZip 3.7.0                          | http://sourceforge.net/projects/rubyz | BSD 2-clause "Simplified" License        |
 |                                        |   ip                                  |                                          |
 | savonrb/nori 2.9.1                     | https://github.com/savonrb/nori       | MIT License                              |
 | semverse 3.0.2                         | https://github.com/berkshelf/semverse | Apache License 2.0                       |
 | sickill's rainbow 3.1.1                | http://sickill.net                    | MIT License                              |
-| socksify-ruby 1.8.1                    | http://socksify.rubyforge.org/        | BSD 2-clause "Simplified" License        |
 | sporkmonger's uuidtools 3.0.0          | http://uuidtools.rubyforge.org/       | Apache License 2.0                       |
 | sslshake 1.3.1                         | https://github.com/arlimus/sslshake   | Mozilla Public License 2.0               |
 | stringio 3.2.0                         | https://github.com/ruby/stringio      | BSD 2-clause "Simplified" License        |
@@ -397,7 +396,7 @@ License Data and Text:
 -------------------------------------------------------------------------------------------------------------------------
 
 Apache License 2.0
-(Addressable URI parser 2.9.0, appbundler 0.13.4, AWS SDK for Ruby 1.12.1, AWS SDK for Ruby 1.1268.0, AWS SDK for Ruby 1.130.0, AWS SDK for Ruby 1.227.0, AWS SDK for Ruby 1.4.0, aws-sdk-core-ruby 3.254.0, aws-sdk-secretsmanager 1.134.0, Chef 18.6.6, Chef 19.3.15, chef-licensing 1.4.1, chef-telemetry 1.1.1, chef-vault 4.2.12, chef-winrm 2.5.0, chef-winrm-elevated 1.2.5, chef-winrm-fs 1.4.4, chef-zero 15.1.11, cookstyle 9.0.0, faraday-http-cache 2.7.0, ffi-libarchive 1.1.14, ffi-win32-extensions ffi-win32-extensions-1.0.4, Habitat core_openssl 3.5.8, inspec/inspec v7.2.1, jmespath rubygems 1.6.2, libyajl2 2.1.0, license-acceptance 2.1.13, mixlib-archive 1.3.6, mixlib-authentication 3.0.10, mixlib-cli v2.1.8, mixlib-config 3.0.27, mixlib-log 3.2.3, mixlib-shellout 3.4.10, opscode-ohai 19.1.40, semverse 3.0.2, sporkmonger's uuidtools 3.0.0, train-core 3.16.5, train-rest 0.5.0, train-winrm 0.4.3, win32-certstore 0.6.16, win32-ipc 0.7.0, wmi-lite 1.0.7)
+(Addressable URI parser 2.9.0, appbundler 0.13.4, AWS SDK for Ruby 1.12.1, AWS SDK for Ruby 1.1268.0, AWS SDK for Ruby 1.130.0, AWS SDK for Ruby 1.227.0, AWS SDK for Ruby 1.4.0, aws-sdk-core-ruby 3.254.0, aws-sdk-secretsmanager 1.134.0, Chef 18.6.6, Chef 19.4.46, chef-licensing 1.4.1, chef-telemetry 1.1.1, chef-vault 4.2.12, chef-winrm 2.5.0, chef-winrm-elevated 1.2.5, chef-winrm-fs 1.4.4, chef-zero 15.1.11, cookstyle 9.0.0, faraday-http-cache 2.7.0, ffi-libarchive 1.1.14, ffi-win32-extensions ffi-win32-extensions-1.0.4, Habitat core_openssl 3.5.10, inspec/inspec v7.2.1, jmespath rubygems 1.6.2, libyajl2 2.1.0, license-acceptance 2.1.13, mixlib-archive 1.3.6, mixlib-authentication 3.0.10, mixlib-cli v2.1.8, mixlib-config 3.0.27, mixlib-log 3.2.3, mixlib-shellout 3.4.10, opscode-ohai 19.1.40, semverse 3.0.2, sporkmonger's uuidtools 3.0.0, train-core 3.16.5, train-rest 0.5.0, train-winrm 0.4.3, win32-certstore 0.6.16, win32-ipc 0.7.0, wmi-lite 1.0.7)
 
 Apache License
 Version 2.0, January 2004
@@ -758,7 +757,7 @@ THE USE OF THE PACKAGE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ---
 
 BSD 2-clause "Simplified" License
-(base64 0.3.0, bigdecimal 4.1.2, byebug 13.0.0, date 3.5.1, Habitat core_lz4 1.10.0, Habitat core_ruby3_4 3.4.10, Habitat core_ruby3_4-plus-devkit 3.4.10, io-console 0.8.2, mutex_m 0.3.0, nahi's httpclient 2.9.0, net-ftp 0.3.9, net-http 0.9.1, net-protocol 0.2.2, ostruct 0.6.3, pstore 0.1.4, public_suffix_service 0.6.20240107, racc 1.8.1, rbs 4.0.3, ruby csv 3.3.5, ruby/logger 1.7.0, ruby/openssl 3.3.3, ruby/rexml 3.4.4, rubybenchmark 0.5.0, RubyZip 3.7.0, socksify-ruby 1.8.1, stringio 3.2.0, syslog 0.4.0, timeout 0.6.1, timingfuction 0.4.2, tsort 0.2.0, uri 1.1.1, webrick 1.9.2)
+(base64 0.3.0, bigdecimal 4.1.2, byebug 13.0.0, date 3.5.1, Habitat core_lz4 1.10.0, Habitat core_ruby3_4 3.4.13, Habitat core_ruby3_4-plus-devkit 3.4.13, io-console 0.8.2, mutex_m 0.3.0, nahi's httpclient 2.9.0, net-ftp 0.3.9, net-http 0.9.1, net-protocol 0.2.2, ostruct 0.6.3, pstore 0.1.4, public_suffix_service 0.6.20240107, racc 1.8.1, rbs 4.0.3, reline 0.6.3, ruby csv 3.3.5, Ruby-SOCKSify 1.8.1, ruby/logger 1.7.0, ruby/openssl 3.3.3, ruby/rexml 3.4.4, rubybenchmark 0.5.0, RubyZip 3.7.0, stringio 3.2.0, syslog 0.4.0, timeout 0.6.1, timingfuction 0.4.2, tsort 0.2.0, uri 1.1.1, webrick 1.9.2)
 
 BSD Two Clause License
 ======================
@@ -784,7 +783,7 @@ DAMAGE.
 ---
 
 BSD 3-clause "New" or "Revised" License
-(ffi 1.17.4, Habitat core_libarchive 3.8.1, Habitat core_libcap 2.73, Habitat core_libpcre2 10.42, Habitat core_pcre2 10.42, Habitat core_zstd 1.5.7, public_suffix_service 0.6.20240107, rb-readline 0.5.5, unicode_utils 1.4.0)
+(ffi 1.17.4, Habitat core_libarchive 3.8.11, Habitat core_libcap 2.73, Habitat core_libpcre2 10.42, Habitat core_pcre2 10.42, Habitat core_zstd 1.5.7, public_suffix_service 0.6.20240107, rb-readline 0.5.5, unicode_utils 1.4.0)
 
 [Copyright notice for each component version subject to this license can be located via the origin url provided in the Component Summary above]
 
@@ -5183,7 +5182,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 ---
 
 Ruby License
-(JSON for Ruby 2.21.2, reline 0.6.3)
+(JSON for Ruby 2.21.2)
 
 Ruby is copyrighted free software by Yukihiro Matsumoto . You can redistribute it
 and/or modify it under either the terms of the 2-clause BSDL (see the file BSDL),
