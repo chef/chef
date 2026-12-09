@@ -316,11 +316,13 @@ describe Chef::Resource::DscScript, :windows_powershell_dsc_only, :ruby64_only d
   end
 
   shared_examples_for "a dsc_script with configuration data" do
-    let(:configuration_data_attribute) { "configuration_data" }
-    it_behaves_like "a dsc_script with configuration data set via an attribute"
+    it_behaves_like "a dsc_script with configuration data set via an attribute" do
+      let(:configuration_data_attribute) { "configuration_data" }
+    end
 
-    let(:configuration_data_attribute) { "configuration_data_script" }
-    it_behaves_like "a dsc_script with configuration data set via an attribute"
+    it_behaves_like "a dsc_script with configuration data set via an attribute" do
+      let(:configuration_data_attribute) { "configuration_data_script" }
+    end
   end
 
   shared_examples_for "a dsc_script with configuration data set via an attribute" do
