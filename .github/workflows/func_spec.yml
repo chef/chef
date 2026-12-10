@@ -42,6 +42,12 @@ jobs:
           - windows-2025
           - macos-latest
         ruby: ["3.4"]
+        include:
+          # EXPERIMENT: same as windows-2022 but without RUBY_DLL_PATH, so the
+          # wrapper must load via the gem's own loader.
+          - os: windows-2022
+            ruby: "3.4"
+            strict: true
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90
     steps:
@@ -70,8 +76,19 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: winrm quickconfig -q
-      - name: Set RUBY_DLL_PATH for chef-powershell (Windows)
+      - name: EXPERIMENT overlay chef-powershell Ruby files from shim PR 450 (Windows)
         if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $gemDir = (bundle exec ruby -e 'puts Gem.loaded_specs["chef-powershell"].full_gem_path').Trim()
+          $dest = Join-Path $gemDir "lib/chef-powershell"
+          foreach ($f in "powershell.rb", "pwsh.rb") {
+            Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/chef/chef-powershell-shim/e3863c41f8d21050515ae42c7978aa3657d2d3fd/chef-powershell/lib/chef-powershell/$f" -OutFile (Join-Path $dest $f)
+          }
+          if (-not (Select-String -Path (Join-Path $dest "powershell.rb") -Pattern "load_wrapper" -Quiet)) { throw "overlay not applied" }
+          Write-Output "overlay applied to $dest"
+      - name: Set RUBY_DLL_PATH for chef-powershell (Windows)
+        if: runner.os == 'Windows' && !matrix.strict
         shell: pwsh
         run: |
           $gem_lib = gem which chef-powershell 2>$null | Select-Object -First 1
