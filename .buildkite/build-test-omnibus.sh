@@ -253,7 +253,7 @@ then
       cf_version="$CHEF_FOUNDATION_VERSION"
     fi
     echo "  plugins:"
-    echo "  - chef/omnibus#a872f1d4647bc99946c3ca60e6f8270bfa1bca13:"
+    echo "  - chef/omnibus#28628c2e68e3e3011f612237a599923453f19a06:"
     echo "      build: chef"
     echo "      chef-foundation-version: $cf_version"
     echo "      config: omnibus/omnibus.rb"
@@ -276,7 +276,7 @@ then
     echo "  agents:"
     [[ $platform == *"arm"* ]] && echo "    queue: omnibus-mac_os_x-12-arm64" || echo "    queue: omnibus-mac_os_x-12-x86_64" || echo "    queue: omnibus-mac_os_x-13-arm64" || echo "    queue: omnibus-mac_os_x-14-arm64"
     echo "  plugins:"
-    echo "  - chef/omnibus#a872f1d4647bc99946c3ca60e6f8270bfa1bca13:"
+    echo "  - chef/omnibus#28628c2e68e3e3011f612237a599923453f19a06:"
     echo "      config: omnibus/omnibus.rb"
     [[ $platform == *"arm"* ]] && echo "      remote-host: buildkite-omnibus-mac_os_x-12-arm64" || echo "      remote-host: buildkite-omnibus-mac_os_x-12-x86_64" || echo "      remote-host: buildkite-omnibus-mac_os_x-13-arm64" || echo "      remote-host: buildkite-omnibus-mac_os_x-14-arm64"
     echo "      notarize-macos-package: chef"
@@ -297,7 +297,7 @@ then
   echo "- key: create-build-record"
   echo "  label: \":artifactory: Create Build Record\""
   echo "  plugins:"
-  echo "  - chef/omnibus#a872f1d4647bc99946c3ca60e6f8270bfa1bca13:"
+  echo "  - chef/omnibus#28628c2e68e3e3011f612237a599923453f19a06:"
   echo "      create-build-record: chef"
 fi
 
@@ -413,7 +413,7 @@ then
       echo "    omnibus-toolchain: \"*\""
     fi
     echo "  plugins:"
-    echo "  - chef/omnibus#a872f1d4647bc99946c3ca60e6f8270bfa1bca13:"
+    echo "  - chef/omnibus#28628c2e68e3e3011f612237a599923453f19a06:"
     echo "      test: chef"
     echo "      test-path: omnibus/omnibus-test.sh"
     echo "      install-dir: \"/opt/chef\""
@@ -439,6 +439,6 @@ then
   echo "- key: promote"
   echo "  label: \":artifactory: Promote to Current\""
   echo "  plugins:"
-  echo "  - chef/omnibus#a872f1d4647bc99946c3ca60e6f8270bfa1bca13:"
+  echo "  - chef/omnibus#28628c2e68e3e3011f612237a599923453f19a06:"
   echo "      promote: chef"
 fi
