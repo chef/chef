@@ -33,6 +33,17 @@ $LOAD_PATH.unshift File.expand_path("../chef-config/lib", __dir__)
 $LOAD_PATH.unshift File.expand_path("../chef-utils/lib", __dir__)
 
 require "rubygems"
+
+# EXPERIMENT (do not merge): neutralize chef-powershell's process-wide DLL search changes
+if RUBY_PLATFORM =~ /mswin|mingw/
+  require "chef-powershell"
+  module ChefPowerShell::Kernel32
+    def self.SetDefaultDllDirectories(*) = 1
+    def self.SetDllDirectoryA(*) = 1
+    def self.register_search_directory(*) = true
+  end
+end
+
 require "rspec/mocks"
 require "rexml/document"
 require "webmock/rspec"
