@@ -58,6 +58,38 @@ RSpec.describe TargetIO::TrainCompat::File do
     it "returns file contents joined with newlines" do
       expect(described_class.read(hosts_path)).to eq(file_content)
     end
+
+    context "when the content ends with a newline" do
+      let(:file_content) { "line1\nline2\nline3\n" }
+
+      it "preserves the trailing newline" do
+        expect(described_class.read(hosts_path)).to eq("line1\nline2\nline3\n")
+      end
+    end
+
+    context "when the content ends with blank lines" do
+      let(:file_content) { "line1\n\n\n" }
+
+      it "preserves them" do
+        expect(described_class.read(hosts_path)).to eq("line1\n\n\n")
+      end
+    end
+
+    context "when the file is empty" do
+      let(:file_content) { "" }
+
+      it "returns an empty string" do
+        expect(described_class.read(hosts_path)).to eq("")
+      end
+    end
+
+    context "when the file does not exist" do
+      before { allow(train_file).to receive(:content).and_return(nil) }
+
+      it "raises Errno::ENOENT" do
+        expect { described_class.read("/nonexistent") }.to raise_error(Errno::ENOENT)
+      end
+    end
   end
 
   # ─────────────────────────────────────────────────────────────────────────────

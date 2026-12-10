@@ -34,7 +34,12 @@ module TargetIO
         end
 
         def read(file_name)
-          readlines(file_name)&.join("\n") || ""
+          content = read_file(file_name)
+          raise Errno::ENOENT if content.nil? # Not found
+
+          # Return the content as-is. Rebuilding it from readlines (split/join)
+          # drops the trailing newline, so file/template checksums never match.
+          content
         end
 
         def open(file_name, mode = "r")
