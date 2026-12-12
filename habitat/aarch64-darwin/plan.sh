@@ -188,9 +188,23 @@ do_install() {
       "${pkg_prefix}/vendor/bin/appbundler" $CACHE_PATH $pkg_prefix/bin $gem
     done
 
+    # The macOS core/ruby3_4 is linked against a core/openssl whose default
+    # cert.pem does not exist, and `hab pkg binlink` only symlinks the binstub,
+    # so the runtime environment (SSL_CERT_FILE) is not applied. Point the
+    # binstubs at the exact core/cacerts this package was built against, unless
+    # the caller already set SSL_CERT_FILE.
+    build_line "** generating the SSL_CERT_FILE binstub patch"
+    ssl_cert_patch="${CACHE_PATH}/binstub_ssl_cert_file.rb"
+    cat > "$ssl_cert_patch" <<EOF
+if ENV["SSL_CERT_FILE"].to_s.empty?
+  ENV["SSL_CERT_FILE"] = "$(pkg_path_for core/cacerts)/ssl/cert.pem"
+end
+EOF
+
     build_line "** patching binstubs to allow running directly"
     for binstub in ${pkg_prefix}/bin/*; do
       sed -i "/require \"rubygems\"/r ${PLAN_CONTEXT}/../binstub_patch.rb" "$binstub"
+      sed -i "/require \"rubygems\"/r ${ssl_cert_patch}" "$binstub"
     done
   )
 }
