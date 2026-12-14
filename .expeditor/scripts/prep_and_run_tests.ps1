@@ -30,6 +30,16 @@ if(-not ($installed_version -match ('^2'))){
 Write-Output "--- Running Chef bundle install"
 bundle install --jobs=3 --retry=3
 
+Write-Output "--- EXPERIMENT overlay chef-powershell Ruby files from shim PR 450"
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+$overlayGemDir = (bundle exec ruby -e "puts Gem.loaded_specs['chef-powershell'].full_gem_path").Trim()
+$overlayDest = Join-Path $overlayGemDir "lib/chef-powershell"
+foreach ($f in "powershell.rb", "pwsh.rb") {
+    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/chef/chef-powershell-shim/e3863c41f8d21050515ae42c7978aa3657d2d3fd/chef-powershell/lib/chef-powershell/$f" -OutFile (Join-Path $overlayDest $f)
+}
+if (-not (Select-String -Path (Join-Path $overlayDest "powershell.rb") -Pattern "load_wrapper" -Quiet)) { throw "overlay not applied" }
+Write-Output "overlay applied to $overlayDest"
+
 # making sure we find the dlls from chef powershell
 $powershell_gem_lib = gem which chef-powershell | Select-Object -First 1
 $powershell_gem_path = Split-Path $powershell_gem_lib | Split-Path
