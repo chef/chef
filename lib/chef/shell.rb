@@ -56,14 +56,21 @@ module Shell
     attr_writer   :editor
   end
 
+  # IRB registers its own help command as :irb_help with `help` as an alias, and
+  # command lookup answers with the first entry that matches. Leaving the alias
+  # in place makes `help` run IRB's listing instead of chef-shell's own help
+  # method, so drop it; IRB's command stays reachable as `irb_help`.
+  def self.remove_irb_help_alias
+    return unless defined?(::IRB::Command::Help) && ::IRB::Command.commands.key?(:irb_help)
+
+    ::IRB::Command.register(:irb_help, ::IRB::Command::Help)
+  end
+
   # Start the irb REPL with chef-shell's customizations
   def self.start
     setup_logger
 
-    IRB::Command.register(
-      :help,
-      proc { Shell::Options.print_help }
-    )
+    remove_irb_help_alias
 
     parse_opts
     Chef::Config[:shell_config] = options.config
