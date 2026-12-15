@@ -1,0 +1,36 @@
+---
+name: verify-actions-lock
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-actions-lock-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: github/gh-actions-lock@verify/v0.5.1
+        with:
+          args: >-
+            --verify
+            .github/workflows/danger.yml
+            .github/workflows/workflow-change-guard.yml
+            .github/workflows/windows-fips.yml
+            .github/workflows/selfhosted-linux-fips.yml
+            .github/workflows/macos_verify.yml
+            .github/workflows/kitchen.yml
+            .github/workflows/verify-actions-lock.yml

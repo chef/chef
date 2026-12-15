@@ -52,7 +52,7 @@ jobs:
       HAB_LICENSE: accept-no-persist
     steps:
       - name: Checkout PR code
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           allow-unsafe-pr-checkout: true
           ref: ${{ github.event.pull_request.head.sha }}
@@ -231,7 +231,7 @@ jobs:
       HAB_LICENSE: accept-no-persist
     steps:
       - name: Checkout PR code
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           persist-credentials: false
@@ -311,7 +311,7 @@ jobs:
       HAB_LICENSE: accept-no-persist
     steps:
       - name: Checkout PR code
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           allow-unsafe-pr-checkout: true
           ref: ${{ github.event.pull_request.head.sha }}
@@ -394,7 +394,7 @@ jobs:
       HAB_LICENSE: accept-no-persist
     steps:
       - name: Checkout PR code
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           allow-unsafe-pr-checkout: true
           ref: ${{ github.event.pull_request.head.sha }}
