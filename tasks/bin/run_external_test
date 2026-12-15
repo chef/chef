@@ -20,9 +20,12 @@ git_thing = ARGV.shift
 build_dir = Dir.pwd
 
 env = {
+  # ffi-yajl is held back until chef/chef Gemfile.lock is upgraded to 2.7.5 or later.
+  # reline 0.8.0 changes prompt output and breaks berkshelf's uninstall.feature:65.
   "GEMFILE_MOD" => "gem 'chef', path: '#{build_dir}'; " \
     "gem 'ohai', git: 'https://github.com/chef/ohai.git', branch: 'main'; " \
-    "gem 'ffi-yajl', '2.6.0'", # hold ffi-yajl back until chef/chef Gemfile.lock is upgraded to 2.7.5 or later
+    "gem 'ffi-yajl', '2.6.0'; " \
+    "gem 'reline', '< 0.8'",
   "CHEF_LICENSE" => "accept-no-persist",
 }
 
