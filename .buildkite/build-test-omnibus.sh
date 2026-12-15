@@ -255,15 +255,10 @@ then
       echo "    omnibus: builder"
       echo "    omnibus-toolchain: \"*\""
     fi
-    # AIX ships an older omnibus toolchain with Ruby 3.0; 3.2.38 is the only
-    # chef-foundation with AIX artifacts and lives in stable, not current.
-    if [[ $platform == *"aix"* ]]; then
-      cf_version="3.2.38"
-    else
-      cf_version="$CHEF_FOUNDATION_VERSION"
-    fi
+    cf_version="$CHEF_FOUNDATION_VERSION"
     echo "  plugins:"
-    echo "  - chef/omnibus#v0.2.111:"
+    # TESTING ONLY: plugin branch that installs chef-foundation from the current channel
+    echo "  - chef/omnibus#e3f0a108a2a14e19a2602e9607d948f82a59b23f:"
     echo "      build: chef"
     echo "      chef-foundation-version: $cf_version"
     echo "      config: omnibus/omnibus.rb"
