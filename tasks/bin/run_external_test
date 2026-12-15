@@ -20,8 +20,10 @@ git_thing = ARGV.shift
 build_dir = Dir.pwd
 
 env = {
+  # reline 0.8.0 changes prompt output and breaks berkshelf's uninstall.feature:65.
   "GEMFILE_MOD" => "gem 'chef', path: '#{build_dir}'; " \
-    "gem 'ohai', git: 'https://github.com/chef/ohai.git', branch: '18-stable'",
+    "gem 'ohai', git: 'https://github.com/chef/ohai.git', branch: '18-stable'; " \
+    "gem 'reline', '< 0.8'",
   "CHEF_LICENSE" => "accept-no-persist",
 }
 
