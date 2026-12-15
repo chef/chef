@@ -18,7 +18,8 @@
 require "spec_helper"
 require "chef/mixin/powershell_exec"
 
-describe Chef::Resource::WindowsFirewallRule, :windows_only do
+# The Windows Firewall RPC endpoint is not available in the Habitat Windows plan container
+describe Chef::Resource::WindowsFirewallRule, :windows_only, skip_hab_test: true do
   include Chef::Mixin::PowershellExec
 
   let(:rule_name) { "fake_rule" }

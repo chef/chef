@@ -18,7 +18,8 @@
 require "spec_helper"
 require "chef/mixin/powershell_exec"
 
-describe Chef::Resource::WindowsShare, :windows_only do
+# The Server service is not running in the Habitat Windows plan container
+describe Chef::Resource::WindowsShare, :windows_only, skip_hab_test: true do
   include Chef::Mixin::PowershellExec
 
   let(:share_name) { "fake_share" }

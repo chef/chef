@@ -128,7 +128,8 @@ describe Chef::Resource::RemoteFile do
   end
 
   context "when running on Windows", :windows_only do
-    describe "when fetching files over SMB" do
+    # The Server (LanmanServer) service is not running in the Habitat Windows plan container
+    describe "when fetching files over SMB", skip_hab_test: true do
       include Chef::Mixin::ShellOut
       let(:smb_share_root_directory) { directory = File.join(Dir.tmpdir, make_tmpname("windows_script_test")); Dir.mkdir(directory); directory }
       let(:smb_file_local_file_name) { "smb_file.txt" }

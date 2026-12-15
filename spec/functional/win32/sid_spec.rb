@@ -33,7 +33,8 @@ describe "Chef::ReservedNames::Win32::SID", :windows_only do
     expect(SID.default_security_object_group).to eq(SID.None).or eq(SID.current_user)
   end
 
-  context "running as an elevated administrator user" do
+  # Fails in the Habitat Windows plan container (user is "User Manager\ContainerAdministrator")
+  context "running as an elevated administrator user", skip_hab_test: true do
     it "should resolve default_security_object_owner as the Administrators group" do
       expect(SID.default_security_object_owner).to eq(SID.Administrators)
     end

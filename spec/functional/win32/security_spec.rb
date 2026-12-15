@@ -28,7 +28,8 @@ describe "Chef::Win32::Security", :windows_only do
     expect(Chef::ReservedNames::Win32::Security.has_admin_privileges?).to eq(true)
   end
 
-  describe "running as non admin user" do
+  # `net user /ADD` is not permitted in the Habitat Windows plan container
+  describe "running as non admin user", skip_hab_test: true do
     include Chef::Mixin::UserContext
     let(:user) { "security_user" }
     let(:password) { "Security@123" }
@@ -203,7 +204,8 @@ describe "Chef::Win32::Security", :windows_only do
     let(:domain) { ENV["COMPUTERNAME"] }
     let(:username) { ENV["USERNAME"] }
 
-    context "when given a valid user right" do
+    # The container user is reported as "User Manager\ContainerAdministrator", not "<COMPUTERNAME>\<USERNAME>"
+    context "when given a valid user right", skip_hab_test: true do
       it "gets all accounts associated with given user right" do
         Chef::ReservedNames::Win32::Security.add_account_right(username, "SeBatchLogonRight")
         expect(Chef::ReservedNames::Win32::Security.get_account_with_user_rights("SeBatchLogonRight").flatten).to include("#{domain}\\#{username}")

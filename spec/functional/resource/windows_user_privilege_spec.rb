@@ -147,7 +147,8 @@ describe Chef::Resource::WindowsUserPrivilege, :windows_only do
     end
   end
 
-  describe "running with non admin user" do
+  # `net user /ADD` is not permitted in the Habitat Windows plan container
+  describe "running with non admin user", skip_hab_test: true do
     include Chef::Mixin::UserContext
 
     let(:user) { "security_user" }
