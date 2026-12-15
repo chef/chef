@@ -35,13 +35,21 @@ try {
     # [System.Environment]::SetEnvironmentVariable("HAB_TEST", "true", "User")
     $env:HAB_TEST="true"
 
-    # TODO need to merge this branch before these will pass, so don't throw errors just yet.
-    hab pkg exec $PackageIdentifier rspec -f progress --profile -- ./spec/unit
-    if (-not $?) { Write-Host "--- :fire: Unit tests failed" }
-    hab pkg exec $PackageIdentifier rspec -f progress --profile -- ./spec/functional
-    if (-not $?) { Write-Host "--- :fire: Functional tests failed" }
-    hab pkg exec $PackageIdentifier rspec -f progress --profile -- ./spec/integration
-    if (-not $?) { Write-Host "--- :fire: Integration tests failed" }
+    # Run all three suites so every result is visible, but remember failures:
+    # the script's exit code would otherwise be that of the last suite only.
+    $failed_suites = @()
+    foreach ($suite in "unit", "functional", "integration") {
+        hab pkg exec $PackageIdentifier rspec -f progress --profile -- "./spec/$suite"
+        if (-not $?) {
+            Write-Host "--- :fire: $suite tests failed"
+            $failed_suites += $suite
+        }
+    }
 } finally {
     Pop-Location
+}
+
+if ($failed_suites.Count -gt 0) {
+    Write-Host "Failed spec suites: $($failed_suites -join ', ')"
+    exit 1
 }
