@@ -20,4 +20,7 @@ if ($test_result.FailedCount -ne 0) { Exit $test_result.FailedCount }
 
 Write-Host "--- :alembic: Unit, Functional and Integration Specs"
 powershell -File "./habitat/tests/spec.ps1" -PackageIdentifier $PackageIdentifier
-if (-not $?) { throw "spec suite failed: see the 'Failed spec suites' line above for which of unit, functional or integration" }
+if (-not $?) {
+    Write-Host "--- :fire: Spec suite failed. See the 'Failed spec suites' line above for which of unit, functional or integration."
+    exit 1
+}
