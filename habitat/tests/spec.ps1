@@ -39,9 +39,13 @@ try {
     # the script's exit code would otherwise be that of the last suite only.
     $failed_suites = @()
     foreach ($suite in "unit", "functional", "integration") {
-        hab pkg exec $PackageIdentifier rspec -f progress --profile -- "./spec/$suite"
-        if (-not $?) {
-            Write-Host "--- :fire: $suite tests failed"
+        # Documentation format names each example, so a run that dies mid-suite shows where.
+        $format = if ($suite -eq "integration") { "documentation" } else { "progress" }
+        hab pkg exec $PackageIdentifier rspec -f $format --profile -- "./spec/$suite"
+        $suite_passed = $?
+        $exit_code = $LASTEXITCODE
+        if (-not $suite_passed) {
+            Write-Host "--- :fire: $suite spec suite failed (rspec exit code $exit_code)"
             $failed_suites += $suite
         }
     }
