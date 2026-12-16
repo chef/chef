@@ -120,6 +120,9 @@ subscriptions:
       - bash:.expeditor/promote-docker-images.sh
       - built_in:publish_rubygems
       - built_in:promote_habitat_packages
+      - bash:.expeditor/scripts/promote-habitat-lts-2024.sh:
+          post_commit: true
+          only_if: built_in:promote_habitat_packages
       - built_in:notify_chefio_slack_channels
 
   # These actions are taken, in order they are specified, anytime a Pull Request is merged.
