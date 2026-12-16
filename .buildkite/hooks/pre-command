@@ -77,8 +77,7 @@ fi
 # require Ruby >= 3.1.  omnibus/Gemfile.lock is committed with AIX-compatible
 # pure-Ruby versions already patched (Windows platform-variant entries are kept
 # at their original versions). SLES 12 requires ffi 1.16.3 because 1.17.4
-# requires GLIBC_2.27. EL 7 requires bigdecimal < 4.1.2 (GCC 4.8 cannot compile
-# its __has_include usage). The overlays leave other platform builds unchanged.
+# requires GLIBC_2.27. Both overlays leave other platform builds unchanged.
 #
 # The surgical sed only touches pure-version spec lines (digits+dots, no
 # platform suffix like -x64-mingw-ucrt) to preserve Windows variants that
@@ -90,8 +89,6 @@ elif [[ "${BUILDKITE_LABEL:-}" =~ sles-12 ]]; then
   version=$(cat VERSION)
   sed "s|<%= version %>|${version}|g" Gemfile-sles12.lock.erb > Gemfile-sles12.lock
   platform_lock=Gemfile-sles12.lock
-elif [[ "${BUILDKITE_LABEL:-}" =~ el-7 ]]; then
-  platform_lock=Gemfile-el7.lock
 fi
 
 if [[ -n "$platform_lock" ]]; then
