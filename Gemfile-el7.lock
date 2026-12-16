@@ -1,0 +1,8 @@
+# Version overrides applied to Gemfile.lock by .buildkite/hooks/pre-command for
+# el-7 builds only. Only the "    gem (version)" lines below are used.
+#
+# EL7 builders (GCC 4.8) cannot compile bigdecimal 4.1.2+ (missing/dtoa.c uses
+# __has_include in an #elif). aws-sdk-core, nori and crack all depend on
+# bigdecimal without a version bound, so every other platform stays on the
+# version in Gemfile.lock.
+    bigdecimal (4.1.1)
