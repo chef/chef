@@ -163,7 +163,7 @@ function Invoke-Build {
         # EXPERIMENT (do not merge): overlay the chef-powershell-shim PR 450 loader onto the installed gem
         $cp_gem_dir = (Get-ChildItem "$env:GEM_HOME/gems" -Filter "chef-powershell-*" -Directory | Select-Object -First 1).FullName
         foreach ($f in "powershell.rb", "pwsh.rb") {
-            Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/chef/chef-powershell-shim/00cf7248150aee12fa752aabcc34e75e989eaaa8/chef-powershell/lib/chef-powershell/$f" -OutFile (Join-Path $cp_gem_dir "lib/chef-powershell/$f")
+            Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/chef/chef-powershell-shim/83f69a301c3129080d9c5c40ed8afdaf1721dd82/chef-powershell/lib/chef-powershell/$f" -OutFile (Join-Path $cp_gem_dir "lib/chef-powershell/$f")
         }
         if (-not (Select-String -Path (Join-Path $cp_gem_dir "lib/chef-powershell/powershell.rb") -Pattern "load_wrapper" -Quiet)) { throw "overlay not applied" }
         Write-BuildLine " ** overlay applied to $cp_gem_dir"
