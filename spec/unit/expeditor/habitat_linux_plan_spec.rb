@@ -16,7 +16,7 @@
 require "spec_helper"
 require "open3"
 
-describe "Linux Habitat plan" do
+describe "Linux Habitat plan", :unix_only do
   it "sets the Chef certificate path when Ruby already supplies SSL_CERT_FILE" do
     plan = File.expand_path("../../../habitat/plan.sh", __dir__)
     fixture = <<~'BASH'
