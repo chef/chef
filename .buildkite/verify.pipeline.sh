@@ -184,17 +184,7 @@ for plan in ${habitat_plans[@]}; do
   echo "  agents:"
   if [ $plan == "windows" ]
   then
-    echo "    queue: default-windows-2019-privileged"
-    echo "  plugins:"
-    echo "  - docker#v3.5.0:"
-    echo "      image: chefes/omnibus-toolchain-windows-2019:$OMNIBUS_TOOLCHAIN_VERSION"
-    echo "      shell:"
-    echo "      - powershell"
-    echo "      - \"-Command\""
-    echo "      environment:"
-    echo "        - HAB_AUTH_TOKEN"
-    echo "        - BUILDKITE_ORGANIZATION_SLUG"
-    echo "      propagate-environment: true"
+    echo "    queue: single-use-windows-2019-privileged"
   else
     if [[ $plan == "aarch64-"* ]]; then
       echo "    queue: default-privileged-aarch64"
