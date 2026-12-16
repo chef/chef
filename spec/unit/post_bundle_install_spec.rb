@@ -89,7 +89,7 @@ describe "post-bundle-install" do
         }
         if label.include?("os-release")
           os_release = File.join(dir, "os-release")
-          File.write(os_release, %(ID="sles"\nVERSION_ID="12.5"\n))
+          File.write(os_release, "ID=\"sles\"\nVERSION_ID=\"12.5\"\n")
           env["OS_RELEASE_PATH"] = os_release
         end
         run = lambda do |*command|
