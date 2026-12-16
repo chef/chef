@@ -18,9 +18,6 @@ $test_result = Invoke-Pester -Strict -PassThru -Script @{
 }
 if ($test_result.FailedCount -ne 0) { Exit $test_result.FailedCount }
 
-Write-Host "--- :alembic: Unit, Functional and Integration Specs"
+Write-Host "--- :alembic: Running Unit, Functional and Integration Specs"
 powershell -File "./habitat/tests/spec.ps1" -PackageIdentifier $PackageIdentifier
-if (-not $?) {
-    Write-Host "--- :fire: Spec suite failed. See the 'Failed spec suites' line above for which of unit, functional or integration."
-    exit 1
-}
+if (-not $?) { exit 1 }

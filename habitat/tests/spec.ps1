@@ -45,7 +45,7 @@ try {
         $suite_passed = $?
         $exit_code = $LASTEXITCODE
         if (-not $suite_passed) {
-            Write-Host "--- :fire: $suite spec suite failed (rspec exit code $exit_code)"
+            Write-Host "--- :x: FAILED: $suite specs (rspec exit code $exit_code)"
             $failed_suites += $suite
         }
     }
@@ -54,6 +54,6 @@ try {
 }
 
 if ($failed_suites.Count -gt 0) {
-    Write-Host "Failed spec suites: $($failed_suites -join ', ')"
+    Write-Host "--- :fire: Spec suites that failed: $($failed_suites -join ', ')"
     exit 1
 }
