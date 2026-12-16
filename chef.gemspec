@@ -78,6 +78,9 @@ Gem::Specification.new do |s|
   # 1.219 depends (transitively) on bigdecimal 4.1.2 which dodesn't compile
   # on CentOS7
   s.add_dependency "aws-sdk-s3", ">= 1.218.0", "< 1.219.0"
+  # aws-sdk-core, nori and crack depend on bigdecimal without an upper bound.
+  # 4.1.2+ uses __has_include in missing/dtoa.c which GCC 4.8 (EL7) can't compile.
+  s.add_dependency "bigdecimal", ">= 3.1.9", "< 4.1.2"
   s.add_dependency "aws-sdk-secretsmanager", "~> 1.46"
   s.add_dependency "vault", ">= 0.18.2", "< 0.21.0" # hashi vault official client gem
 
