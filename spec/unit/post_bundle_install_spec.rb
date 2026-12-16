@@ -10,6 +10,7 @@ describe "post-bundle-install" do
   {
     ":hammer_and_wrench: sles-12-x86_64" => false,
     ":hammer_and_wrench: sles-15-x86_64" => true,
+    "sles-12 detected from os-release without BUILDKITE_LABEL" => false,
   }.each do |label, installs_remote_config|
     it "keeps the bundled ffi version when reinstalling Ohai for #{label}" do
       skip "fixture requires a POSIX shell" if RbConfig::CONFIG["host_os"] =~ /mswin|mingw/
@@ -84,8 +85,13 @@ describe "post-bundle-install" do
           "PATH" => "#{bin}:#{File.dirname(RbConfig.ruby)}:#{ENV.fetch("PATH")}",
           "RUBYOPT" => nil,
           "BUNDLE_GEMFILE" => nil,
-          "BUILDKITE_LABEL" => label,
+          "BUILDKITE_LABEL" => label.include?("os-release") ? nil : label,
         }
+        if label.include?("os-release")
+          os_release = File.join(dir, "os-release")
+          File.write(os_release, %(ID="sles"\nVERSION_ID="12.5"\n))
+          env["OS_RELEASE_PATH"] = os_release
+        end
         run = lambda do |*command|
           output, status = Open3.capture2e(env, *command)
           expect(status.success?).to be(true), output
