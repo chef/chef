@@ -30,7 +30,7 @@ arm_targets = [
 
 # because windows queues are very different, the target queue is very explicit.
 win_targets = [
-  "windows-2019:default-windows-2019",
+  "windows-2019:single-use-windows-2019",
   "windows-2022:single-use-windows-2022",
   "windows-2025:single-use-windows-2025"
 ]
@@ -117,26 +117,6 @@ targets.each do |target|
       },
       "agents" => {
         "queue" => "#{queue_platform}-privileged"
-      },
-      "plugins" => {
-        "docker#v3.5.0" => {
-          "image" => "chefes/omnibus-toolchain-#{platform}:#{ENV['OMNIBUS_TOOLCHAIN_VERSION']}",
-          "shell" => [
-            "powershell",
-            "-Command"
-          ],
-          "volumes" => [
-            "C:\\buildkite-agent:C:\\buildkite-agent"
-          ],
-          "environment" => [
-            'HAB_AUTH_TOKEN',
-            'BUILDKITE_AGENT_ACCESS_TOKEN',
-            'AWS_ACCESS_KEY_ID',
-            'AWS_SECRET_ACCESS_KEY',
-            'AWS_SESSION_TOKEN',
-          ],
-          "propagate-environment" => true
-        }
       },
       "commands" => [
         "./.expeditor/scripts/validate_adhoc_build.ps1"
