@@ -1,17 +1,18 @@
 <!-- usage documentation: http://expeditor-docs.es.chef.io/configuration/changelog/ -->
 This changelog lists individual merged pull requests to Chef Infra Client and geared towards developers. For a list of significant changes per release see the [Chef Infra Client Release Notes](https://docs.chef.io/release_notes_client/).
 
-<!-- latest_release 19.5.25 -->
-## [v19.5.25](https://github.com/chef/chef/tree/v19.5.25) (2026-12-04)
+<!-- latest_release 19.5.26 -->
+## [v19.5.26](https://github.com/chef/chef/tree/v19.5.26) (2026-12-17)
 
 #### Merged Pull Requests
-- Bump rack from 3.2.8 to 3.2.9 [#16580](https://github.com/chef/chef/pull/16580) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- CHEF-46385: Bump chef-powershell to 18.7.3 [#16628](https://github.com/chef/chef/pull/16628) ([neha-p6](https://github.com/neha-p6))
 <!-- latest_release -->
 
 <!-- release_rollup since=19.4.46 -->
 ### Changes not yet released to stable
 
 #### Merged Pull Requests
+- CHEF-46385: Bump chef-powershell to 18.7.3 [#16628](https://github.com/chef/chef/pull/16628) ([neha-p6](https://github.com/neha-p6)) <!-- 19.5.26 -->
 - Bump rack from 3.2.8 to 3.2.9 [#16580](https://github.com/chef/chef/pull/16580) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 19.5.25 -->
 - Accept newer OpenSSL versions in integration checks [#16582](https://github.com/chef/chef/pull/16582) ([tpowell-progress](https://github.com/tpowell-progress)) <!-- 19.5.24 -->
 - Bump win32-service from 2.3.2 to 2.4.0 [#16254](https://github.com/chef/chef/pull/16254) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 19.5.23 -->
