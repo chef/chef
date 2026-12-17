@@ -266,9 +266,9 @@ GEM
       ffi (~> 1.0)
     ffi-win32-extensions (1.0.4)
       ffi
-    ffi-yajl (2.7.11)
+    ffi-yajl (3.0.1)
       libyajl2 (>= 2.1)
-    ffi-yajl (2.7.11-universal-mingw-ucrt)
+    ffi-yajl (3.0.1-universal-mingw-ucrt)
       libyajl2 (>= 2.1)
     fuzzyurl (0.9.0)
     gssapi (1.3.1)
