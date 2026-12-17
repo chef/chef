@@ -90,9 +90,6 @@ for platform in ${win_test_platforms[@]}; do
   echo "    - .\.expeditor\scripts\prep_and_run_tests.ps1 Functional"
   echo "  agents:"
   echo "    queue: single-use-windows-2019-privileged"
-  echo "  env:"
-  echo "  - CHEF_FOUNDATION_VERSION"
-  echo "    - .\.expeditor\scripts\prep_and_run_tests.ps1 {{matrix}}"
   echo "  timeout_in_minutes: 120"
 done
 
@@ -195,5 +192,5 @@ if [[ $BUILDKITE_ORGANIZATION_SLUG != "chef-oss" ]]; then
   if [[ ! -d "$DIR" ]]; then DIR="$PWD"; fi
   source "$DIR/build-test-omnibus.sh"
 else
-  echo "--- Finished with chef-oss"
+  echo "# Finished with chef-oss"
 fi
