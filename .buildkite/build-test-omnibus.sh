@@ -257,8 +257,7 @@ then
     fi
     cf_version="$CHEF_FOUNDATION_VERSION"
     echo "  plugins:"
-    # TESTING ONLY: plugin branch that installs chef-foundation from the current channel
-    echo "  - chef/omnibus#e3f0a108a2a14e19a2602e9607d948f82a59b23f:"
+    echo "  - chef/omnibus#v0.2.111:"
     echo "      build: chef"
     echo "      chef-foundation-version: $cf_version"
     echo "      config: omnibus/omnibus.rb"
