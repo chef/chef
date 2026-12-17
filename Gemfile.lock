@@ -12,10 +12,10 @@ GIT
 
 GIT
   remote: https://github.com/chef/ohai.git
-  revision: 1722ab55f33a3ca4722a35668e60c80d17c24e04
+  revision: d20b7416aa0db769deaef64c792c0a7d5c7d4a59
   branch: main
   specs:
-    ohai (19.1.56)
+    ohai (19.1.77)
       base64
       chef-config (>= 14.12, < 20)
       chef-utils (>= 16.0, < 20)
