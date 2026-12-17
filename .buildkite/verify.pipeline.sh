@@ -192,5 +192,5 @@ if [[ $BUILDKITE_ORGANIZATION_SLUG != "chef-oss" ]]; then
   if [[ ! -d "$DIR" ]]; then DIR="$PWD"; fi
   source "$DIR/build-test-omnibus.sh"
 else
-  echo "--- Finished with chef-oss"
+  echo "# Finished with chef-oss"
 fi
