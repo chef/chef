@@ -5,7 +5,7 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/danger.yml':
         - 'actions/checkout@v7.0.1'
-        - 'danger/danger-js@14.1.0'
+        - 'danger/danger-js@14.2.0'
     '.github/workflows/kitchen.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/macos_verify.yml':
@@ -26,9 +26,9 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'danger/danger-js@14.1.0':
-        ref: '14.1.0'
-        commit: 'sha1-72540533c4f99bad772ba303be0eb4af6eddbdc4'
+    'danger/danger-js@14.2.0':
+        ref: '14.2.0'
+        commit: 'sha1-38162b047b2fcd5f7146a0a87a57a418c4f8cdf8'
         owner_id: 17147106
         repo_id: 66146807
     'github/gh-actions-lock@verify/v0.5.1':
