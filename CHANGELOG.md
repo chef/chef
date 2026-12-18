@@ -1,17 +1,18 @@
 <!-- usage documentation: http://expeditor-docs.es.chef.io/configuration/changelog/ -->
 This changelog lists individual merged pull requests to Chef Infra Client and geared towards developers. For a list of significant changes per release see the [Chef Infra Client Release Notes](https://docs.chef.io/release_notes_client/).
 
-<!-- latest_release 18.12.0 -->
-## [v18.12.0](https://github.com/chef/chef/tree/v18.12.0) (2026-12-17)
+<!-- latest_release 18.12.1 -->
+## [v18.12.1](https://github.com/chef/chef/tree/v18.12.1) (2026-12-18)
 
 #### Merged Pull Requests
-- CHEF-46386: Bump chef-powershell to 18.7.3 (chef-18) [#16629](https://github.com/chef/chef/pull/16629) ([neha-p6](https://github.com/neha-p6))
+- chef-18: Restore esoteric platforms (plugin v0.2.111) and test chef-foundation 3.2.46 from stable [#16602](https://github.com/chef/chef/pull/16602) ([tpowell-progress](https://github.com/tpowell-progress))
 <!-- latest_release -->
 
 <!-- release_rollup since=18.11.11 -->
 ### Changes not yet released to stable
 
 #### Merged Pull Requests
+- chef-18: Restore esoteric platforms (plugin v0.2.111) and test chef-foundation 3.2.46 from stable [#16602](https://github.com/chef/chef/pull/16602) ([tpowell-progress](https://github.com/tpowell-progress)) <!-- 18.12.1 -->
 - CHEF-46386: Bump chef-powershell to 18.7.3 (chef-18) [#16629](https://github.com/chef/chef/pull/16629) ([neha-p6](https://github.com/neha-p6)) <!-- 18.12.0 -->
 - CHEF-36711: Re-enable AIX omnibus builds and tests [#16581](https://github.com/chef/chef/pull/16581) ([neha-p6](https://github.com/neha-p6)) <!-- 18.11.43 -->
 - Bump net-sftp from 4.1.1 to 4.2.0 [#16568](https://github.com/chef/chef/pull/16568) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.42 -->

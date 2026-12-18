@@ -21,7 +21,7 @@
 
 module ChefBin
   CHEFBIN_ROOT = File.expand_path("..", __dir__)
-  VERSION = "18.12.0".freeze
+  VERSION = "18.12.1".freeze
 end
 
 #
