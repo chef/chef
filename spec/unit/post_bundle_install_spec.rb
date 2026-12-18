@@ -87,11 +87,10 @@ describe "post-bundle-install" do
           "BUNDLE_GEMFILE" => nil,
           "BUILDKITE_LABEL" => label.include?("os-release") ? nil : label,
         }
-        if label.include?("os-release")
-          os_release = File.join(dir, "os-release")
-          File.write(os_release, "ID=\"sles\"\nVERSION_ID=\"12.5\"\n")
-          env["OS_RELEASE_PATH"] = os_release
-        end
+        # Do not let the host OS decide: these examples may run inside a SLES 12 container.
+        os_release = File.join(dir, "os-release")
+        File.write(os_release, label.include?("os-release") ? "ID=\"sles\"\nVERSION_ID=\"12.5\"\n" : "ID=\"sles\"\nVERSION_ID=\"15.5\"\n")
+        env["OS_RELEASE_PATH"] = os_release
         run = lambda do |*command|
           output, status = Open3.capture2e(env, *command)
           expect(status.success?).to be(true), output
