@@ -43,7 +43,7 @@ PATH
       addressable
       aws-sdk-s3 (>= 1.218.0, < 1.219.0)
       aws-sdk-secretsmanager (~> 1.46)
-      bigdecimal (>= 3.1.9, < 4.1.2)
+      bigdecimal (>= 3.1.9, < 4.1.5)
       chef-config (= 18.12.1)
       chef-utils (= 18.12.1)
       chef-vault
@@ -79,7 +79,7 @@ PATH
       addressable
       aws-sdk-s3 (>= 1.218.0, < 1.219.0)
       aws-sdk-secretsmanager (~> 1.46)
-      bigdecimal (>= 3.1.9, < 4.1.2)
+      bigdecimal (>= 3.1.9, < 4.1.5)
       chef-config (= 18.12.1)
       chef-powershell (~> 18.7.3)
       chef-utils (= 18.12.1)
@@ -180,7 +180,7 @@ GEM
       aws-eventstream (~> 1, >= 1.0.2)
     base64 (0.3.0)
     benchmark (0.5.0)
-    bigdecimal (4.1.1)
+    bigdecimal (4.1.4)
     binding_of_caller (2.0.0)
       debug_inspector (>= 1.2.0)
     builder (3.3.0)
