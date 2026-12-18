@@ -8,6 +8,14 @@ else
   echo "- wait: ~"
 fi
 
+# In validate/adhoc only, keep testing the platforms whose builder succeeded when another
+# builder fails. Testers depend on their own builder, so they are skipped if it failed.
+# validate/release keeps the strict wait so nothing is tested or promoted after a failure.
+adhoc_continue=false
+if [[ "${BUILDKITE_PIPELINE_SLUG:-}" == "chef-chef-chef-18-validate-adhoc" ]]; then
+  adhoc_continue=true
+fi
+
 FILTER="${OMNIBUS_FILTER:=*}"
 # Split the filter into an array by commas
 IFS=',' read -ra FILTER_PATTERNS <<< "$FILTER"
@@ -303,6 +311,9 @@ then
 fi
 
 echo "- wait: ~"
+if [[ $adhoc_continue == true ]]; then
+  echo "  continue_on_failure: true"
+fi
 
 # using shell parameter expansion this checks to make sure the omnibus_test_platforms array isn't empty if OMNIBUS_FILTER is only esoteric platforms
 # prevents omnibus_test_platforms unbound variable error
@@ -318,6 +329,9 @@ then
         echo "  label: \":mag::docker: ${platform%:*}\""
       fi
       echo "  key: test-${platform%:*}"
+      if [[ $adhoc_continue == true ]]; then
+        echo "  depends_on: build-${platform#*:}"
+      fi
       echo "  retry:"
       echo "    automatic:"
       echo "      limit: 1"
@@ -341,6 +355,9 @@ then
       echo "    OMNIBUS_BUILDER_KEY: build-${platform#*:}"
       echo "  label: \":mag::windows: ${platform%:*}\""
       echo "  key: test-${platform%:*}"
+      if [[ $adhoc_continue == true ]]; then
+        echo "  depends_on: build-${platform#*:}"
+      fi
       echo "  retry:"
       echo "    automatic:"
       echo "      limit: 1"
@@ -393,6 +410,8 @@ then
       echo "  depends_on:"
       echo "    - cleanup-test-$test_key"
       echo "    - build-$build_key"
+    elif [[ $adhoc_continue == true ]]; then
+      echo "  depends_on: build-$build_key"
     fi
     echo "  retry:"
     echo "    automatic:"
