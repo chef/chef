@@ -522,7 +522,7 @@ GEM
       structured_warnings
     wisper (2.0.1)
     wmi-lite (1.0.7)
-    zlib (3.3.0)
+    zlib (3.3.1)
 
 PLATFORMS
   arm64-darwin-21
