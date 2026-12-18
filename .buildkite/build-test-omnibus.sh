@@ -410,6 +410,11 @@ then
       echo "  depends_on:"
       echo "    - cleanup-test-$test_key"
       echo "    - build-$build_key"
+    elif [[ $adhoc_continue == true && $build_key == mac_os_x* ]]; then
+      # depends_on bypasses the wait, so also wait for notarization of the macOS package.
+      echo "  depends_on:"
+      echo "    - build-$build_key"
+      echo "    - notarize-macos"
     elif [[ $adhoc_continue == true ]]; then
       echo "  depends_on: build-$build_key"
     fi
