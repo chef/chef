@@ -98,6 +98,18 @@ if [[ -n "$platform_lock" ]]; then
     esc_gem=$(printf '%s' "$gem_name" | sed 's/[].[\+^$()|{}/\\*?]/\\&/g')
     sed -i "s/^\(    ${esc_gem} \)([0-9][0-9.]*)$/\1(${lock_ver})/" Gemfile.lock
   done < <(grep '^    [a-z][a-z0-9_-]* ([0-9][0-9.]*)$' "$platform_lock")
+
+  # SLES 12 only (the AIX overlay is not rendered here and is left untouched).
+  # The loop above only rewrites version lines. When the overlay pins chef-winrm-fs
+  # to an older release, its rubyzip requirement must follow it, otherwise a frozen
+  # bundle install fails ("revealed dependencies not in the API or the lockfile").
+  winrm_fs_rubyzip=""
+  if [[ "$platform_lock" == "Gemfile-sles12.lock" ]]; then
+    winrm_fs_rubyzip=$(awk '/^    chef-winrm-fs \(/{f=1;next} f&&/^      rubyzip /{print;exit} f&&/^    [^ ]/{exit}' "$platform_lock")
+  fi
+  if [[ -n "$winrm_fs_rubyzip" ]]; then
+    WINRM_FS_RUBYZIP="$winrm_fs_rubyzip" perl -0pi -e 's/(^    chef-winrm-fs \([0-9][0-9.]*\)\n(?:      .*\n)*?)      rubyzip .*\n/$1$ENV{WINRM_FS_RUBYZIP}\n/m' Gemfile.lock
+  fi
 fi
 
 # For AIX build and test steps, pre-clean any dirty installp state on the remote

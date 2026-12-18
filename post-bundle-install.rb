@@ -4,6 +4,18 @@ gem_home = Gem.paths.home
 
 puts "fixing bundle installed gems in #{gem_home}"
 
+# Remote builders (e.g. s390x via SSH) do not receive BUILDKITE_LABEL, so also
+# identify SLES 12 from the OS itself.
+def sles_12?
+  return true if ENV.fetch("BUILDKITE_LABEL", "").include?("sles-12")
+
+  os_release = ENV.fetch("OS_RELEASE_PATH", "/etc/os-release")
+  return false unless File.readable?(os_release)
+
+  content = File.read(os_release)
+  content.match?(/^ID="?sles"?$/) && content.match?(/^VERSION_ID="?12(\.|")/)
+end
+
 # Install gems from git repos.  This makes the assumption that there is a <gem_name>.gemspec and
 # you can simply gem build + gem install the resulting gem, so nothing fancy.  This does not use
 # rake install since we need --conservative --minimal-deps in order to not install duplicate gems.
@@ -33,7 +45,7 @@ Dir["#{gem_home}/bundler/gems/*"].each do |gempath|
     # Use --ignore-dependencies on AIX since all deps are already installed by bundle install.
     # Ohai's dependencies are already bundled; resolving them again on SLES 12
     # installs an incompatible ffi and produces conflicting AppBundler pins.
-    skip_dependencies = RUBY_PLATFORM.include?("aix") || (gem_name == "ohai" && ENV.fetch("BUILDKITE_LABEL", "").include?("sles-12"))
+    skip_dependencies = RUBY_PLATFORM.include?("aix") || (gem_name == "ohai" && sles_12?)
     install_flags = skip_dependencies ? "--ignore-dependencies --no-document" : "--conservative --minimal-deps --no-document"
     system("gem install #{gem_name}*.gem #{install_flags}") or raise "gem install failed"
   end
