@@ -38,35 +38,32 @@ then
   export AWS_SESSION_TOKEN
 fi
 
-# This is the chef-18 release branch; PRs target chef-18, not main.
-base_branch="chef-18"
-
-# We've now seen cases where origin/${base_branch} on the build hosts can get
+# We've now seen cases where origin/main on the build hosts can get
 # out of date. This causes us to build components unnecessarily.
 # Fetching it here hopefully will prevent this situation.
-echo "Fetching origin/${base_branch}"
-git fetch origin "$base_branch"
+echo "Fetching origin/main"
+git fetch origin main
 
 # DEBUGGING FOR RELENG
 # Fetch the git tags to see if that addresses the weird smart build behavior for Habitat
 git fetch --tags --force
 
-# Rebase onto current chef-18 to ensure this PR is closer to what happens when it's merged.
+# Rebase onto current main to ensure this PR is closer to what happens when it's merged.
 # Only do this if it's actually a branch (i.e. a PR or a manually created build), not a
-# post-merge CI run of chef-18.
-if [[ "$BUILDKITE_BRANCH" != "$base_branch" ]]; then
+# post-merge CI run of main.
+if [[ "$BUILDKITE_BRANCH" != "main" ]]; then
   git config user.email "you@example.com" # these are needed for the rebase attempt
   git config user.name "Your Name"
-  base=$(git show-ref -s --abbrev "origin/${base_branch}")
+  main=$(git show-ref -s --abbrev origin/main)
   pr_head=$(git show-ref -s --abbrev HEAD)
   github="https://github.com/chef/chef/commit/"
-  if git rebase "origin/${base_branch}" >/dev/null; then
-    buildkite-agent annotate --style success --context "rebase-pr-branch-${base}" \
-      "Rebased onto ${base_branch} ([${base}](${github}${base}))."
+  if git rebase origin/main >/dev/null; then
+    buildkite-agent annotate --style success --context "rebase-pr-branch-${main}" \
+      "Rebased onto main ([${main}](${github}${main}))."
   else
-    git rebase --abort || true
-    buildkite-agent annotate --style warning --context "rebase-pr-branch-${base}" \
-      "Couldn't rebase onto ${base_branch} ([${base}](${github}${base})), building PR HEAD ([${pr_head}](${github}${pr_head}))."
+    git rebase --abort
+    buildkite-agent annotate --style warning --context "rebase-pr-branch-${main}" \
+      "Couldn't rebase onto main ([${main}](${github}${main})), building PR HEAD ([${pr_head}](${github}${pr_head}))."
   fi
 fi
 
@@ -98,18 +95,6 @@ if [[ -n "$platform_lock" ]]; then
     esc_gem=$(printf '%s' "$gem_name" | sed 's/[].[\+^$()|{}/\\*?]/\\&/g')
     sed -i "s/^\(    ${esc_gem} \)([0-9][0-9.]*)$/\1(${lock_ver})/" Gemfile.lock
   done < <(grep '^    [a-z][a-z0-9_-]* ([0-9][0-9.]*)$' "$platform_lock")
-
-  # SLES 12 only (the AIX overlay is not rendered here and is left untouched).
-  # The loop above only rewrites version lines. When the overlay pins chef-winrm-fs
-  # to an older release, its rubyzip requirement must follow it, otherwise a frozen
-  # bundle install fails ("revealed dependencies not in the API or the lockfile").
-  winrm_fs_rubyzip=""
-  if [[ "$platform_lock" == "Gemfile-sles12.lock" ]]; then
-    winrm_fs_rubyzip=$(awk '/^    chef-winrm-fs \(/{f=1;next} f&&/^      rubyzip /{print;exit} f&&/^    [^ ]/{exit}' "$platform_lock")
-  fi
-  if [[ -n "$winrm_fs_rubyzip" ]]; then
-    WINRM_FS_RUBYZIP="$winrm_fs_rubyzip" perl -0pi -e 's/(^    chef-winrm-fs \([0-9][0-9.]*\)\n(?:      .*\n)*?)      rubyzip .*\n/$1$ENV{WINRM_FS_RUBYZIP}\n/m' Gemfile.lock
-  fi
 fi
 
 # For AIX build and test steps, pre-clean any dirty installp state on the remote
@@ -283,6 +268,11 @@ if [[ "$BUILDKITE_STEP_KEY" =~ ^build-windows ]] && [[ "$BUILDKITE_ORGANIZATION_
 
   # Export variables so Docker receives them
   export AKEYLESS_ACCESS_ID OMNIBUS_DS_PATH OMNIBUS_AZURE_KEY_VAULT_URL OMNIBUS_AZURE_CERT_NAME
+
+  # On Windows the agent captures this hook's environment by running `buildkite-agent env dump`, a native
+  # program. Git Bash (MSYS2) rewrites values that look like POSIX paths when it starts one, so
+  # OMNIBUS_DS_PATH (e.g. /some/path) would reach Akeyless as C:/Program Files/Git/some/path and be rejected.
+  export MSYS2_ENV_CONV_EXCL="OMNIBUS_DS_PATH"
 
   if [[ -n "${BUILDKITE_ENV_FILE:-}" ]]; then
     {
