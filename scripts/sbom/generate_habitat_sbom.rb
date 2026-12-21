@@ -13,9 +13,11 @@ HAB_CHANNEL   = "base-2025".freeze
 REPO_ROOT     = File.expand_path("../..", __dir__)
 # Packages excluded from the SBOM (e.g. macOS SDK, not a shippable open-source dep)
 OMIT_PACKAGES = %w{xcode}.freeze
+NAMED_LICENSES = %w{Microsoft\ Software\ License Unicode-TOU}.freeze
 HABITAT_LICENSES = {
   "acl" => "LGPL-2.1-or-later",
   "attr" => "GPL-2.0-or-later",
+  "bash" => "GPL-3.0-or-later",
   "binutils" => "GPL-2.0-or-later",
   "bzip2" => "bzip2-1.0.6",
   "cacerts" => "MPL-2.0",
@@ -25,29 +27,39 @@ HABITAT_LICENSES = {
   "glibc" => "GPL-2.0-or-later AND LGPL-2.1-or-later",
   "gmp" => "GPL-3.0-or-later",
   "grep" => "GPL-3.0-or-later",
+  "icu" => "Unicode-TOU",
   "libarchive" => "BSD-3-Clause",
+  "libb2" => "CC0-1.0",
   "libcap" => "GPL-2.0-or-later",
   "libffi" => "MIT",
   "libiconv" => "GPL-3.0-or-later",
   "libmpc" => "LGPL-3.0-or-later",
+  "libpcre2" => "BSD-3-Clause",
   "libtool" => "GPL-2.0-or-later",
   "libxml2" => "MIT",
   "libxslt" => "MIT",
   "libyaml" => "MIT",
   "linux-headers" => "GPL-2.0-or-later",
+  "less" => "GPL-3.0-or-later",
+  "lz4" => "BSD-2-Clause AND GPL-2.0-only",
   "mpfr" => "LGPL-3.0-or-later",
   "ncurses" => "X11",
   "nss-myhostname" => "LGPL-2.1-or-later",
   "openssl" => "OpenSSL",
   "openssl-fips" => "OpenSSL",
   "pcre" => "BSD-3-Clause",
+  "pcre2" => "BSD-3-Clause",
   "readline" => "GPL-3.0-only",
   "ruby31" => "Ruby",
   "ruby31-plus-devkit" => "Ruby",
+  "ruby3_4" => "Ruby",
+  "ruby3_4-plus-devkit" => "Ruby",
   "sed" => "GPL-3.0-or-later",
   "visual-cpp-redist-2015" => "Microsoft Software License",
+  "visual-cpp-redist-2022" => "Microsoft Software License",
   "xz" => "GPL-2.0-or-later AND LGPL-2.0-or-later",
   "zlib" => "Zlib",
+  "zstd" => "BSD-3-Clause",
 }.freeze
 
 PLAN_FILES = {
@@ -143,7 +155,7 @@ def component_json(origin, name, version, scope)
   license = HABITAT_LICENSES.fetch(name) do
     abort "ERROR: Missing license mapping for Habitat package #{origin}/#{name}"
   end
-  license_data = if license == "Microsoft Software License"
+  license_data = if NAMED_LICENSES.include?(license)
                    { "license" => { "name" => license } }
                  else
                    { "expression" => license }
