@@ -13,6 +13,42 @@ HAB_CHANNEL   = "stable".freeze
 REPO_ROOT     = File.expand_path("../..", __dir__)
 # Packages excluded from the SBOM (e.g. macOS SDK, not a shippable open-source dep)
 OMIT_PACKAGES = %w{xcode}.freeze
+HABITAT_LICENSES = {
+  "acl" => "LGPL-2.1-or-later",
+  "attr" => "GPL-2.0-or-later",
+  "binutils" => "GPL-2.0-or-later",
+  "bzip2" => "bzip2-1.0.6",
+  "cacerts" => "MPL-2.0",
+  "coreutils" => "GPL-3.0-or-later",
+  "gcc" => "GPL-3.0-or-later WITH GCC-exception-3.1",
+  "gcc-libs" => "GPL-3.0-or-later WITH GCC-exception-3.1",
+  "glibc" => "GPL-2.0-or-later AND LGPL-2.1-or-later",
+  "gmp" => "GPL-3.0-or-later",
+  "grep" => "GPL-3.0-or-later",
+  "libarchive" => "BSD-3-Clause",
+  "libcap" => "GPL-2.0-or-later",
+  "libffi" => "MIT",
+  "libiconv" => "GPL-3.0-or-later",
+  "libmpc" => "LGPL-3.0-or-later",
+  "libtool" => "GPL-2.0-or-later",
+  "libxml2" => "MIT",
+  "libxslt" => "MIT",
+  "libyaml" => "MIT",
+  "linux-headers" => "GPL-2.0-or-later",
+  "mpfr" => "LGPL-3.0-or-later",
+  "ncurses" => "X11",
+  "nss-myhostname" => "LGPL-2.1-or-later",
+  "openssl" => "OpenSSL",
+  "openssl-fips" => "OpenSSL",
+  "pcre" => "BSD-3-Clause",
+  "readline" => "GPL-3.0-only",
+  "ruby31" => "Ruby",
+  "ruby31-plus-devkit" => "Ruby",
+  "sed" => "GPL-3.0-or-later",
+  "visual-cpp-redist-2015" => "Microsoft Software License",
+  "xz" => "GPL-2.0-or-later AND LGPL-2.0-or-later",
+  "zlib" => "Zlib",
+}.freeze
 
 PLAN_FILES = {
   "x86_64-linux" => [
@@ -112,12 +148,22 @@ def purl(name, version)
 end
 
 def component_json(origin, name, version, scope)
+  license = HABITAT_LICENSES.fetch(name) do
+    abort "ERROR: Missing license mapping for Habitat package #{origin}/#{name}"
+  end
+  license_data = if license == "Microsoft Software License"
+                   { "license" => { "name" => license } }
+                 else
+                   { "expression" => license }
+                 end
+
   {
     "type" => "library",
     "group" => origin,
     "name" => "Habitat core_#{name}",
     "version" => version,
     "purl" => purl(name, version),
+    "licenses" => [license_data],
     "properties" => [
       { "name" => "habitat:origin", "value" => origin },
       { "name" => "habitat:channel", "value" => HAB_CHANNEL },
