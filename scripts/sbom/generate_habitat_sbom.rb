@@ -13,6 +13,7 @@ HAB_CHANNEL   = "stable".freeze
 REPO_ROOT     = File.expand_path("../..", __dir__)
 # Packages excluded from the SBOM (e.g. macOS SDK, not a shippable open-source dep)
 OMIT_PACKAGES = %w{xcode}.freeze
+# cspell:ignore libcap libmpc mpfr myhostname
 HABITAT_LICENSES = {
   "acl" => "LGPL-2.1-or-later",
   "attr" => "GPL-2.0-or-later",
