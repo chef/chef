@@ -13,7 +13,8 @@ HAB_CHANNEL   = "base-2025".freeze
 REPO_ROOT     = File.expand_path("../..", __dir__)
 # Packages excluded from the SBOM (e.g. macOS SDK, not a shippable open-source dep)
 OMIT_PACKAGES = %w{xcode}.freeze
-NAMED_LICENSES = %w{Microsoft\ Software\ License Unicode-TOU}.freeze
+NAMED_LICENSES = ["Microsoft Software License", "Unicode Terms of Use"].freeze
+# cspell:ignore libb2 libcap libmpc libpcre2 mpfr myhostname
 HABITAT_LICENSES = {
   "acl" => "LGPL-2.1-or-later",
   "attr" => "GPL-2.0-or-later",
@@ -27,7 +28,7 @@ HABITAT_LICENSES = {
   "glibc" => "GPL-2.0-or-later AND LGPL-2.1-or-later",
   "gmp" => "GPL-3.0-or-later",
   "grep" => "GPL-3.0-or-later",
-  "icu" => "Unicode-TOU",
+  "icu" => "Unicode Terms of Use",
   "libarchive" => "BSD-3-Clause",
   "libb2" => "CC0-1.0",
   "libcap" => "GPL-2.0-or-later",
