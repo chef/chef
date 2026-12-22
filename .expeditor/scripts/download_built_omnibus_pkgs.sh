@@ -14,7 +14,8 @@ fi
 echo "--- Installing package from BuildKite"
 
 if [[ $OSTYPE == "msys" ]]; then
-  buildkite-agent artifact download "pkg\*.msi" . --step "$OMNIBUS_BUILDER_KEY"
+  # Agent v4 stores Windows artifact paths with "/" separators, so the pattern must use "/" and not "\"
+  buildkite-agent artifact download "pkg/*.msi" . --step "$OMNIBUS_BUILDER_KEY"
   package_file=$(find pkg/*)
 else
   extensions=( deb rpm amd64.sh )

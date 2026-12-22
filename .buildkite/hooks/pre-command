@@ -284,6 +284,11 @@ if [[ "$BUILDKITE_STEP_KEY" =~ ^build-windows ]] && [[ "$BUILDKITE_ORGANIZATION_
   # Export variables so Docker receives them
   export AKEYLESS_ACCESS_ID OMNIBUS_DS_PATH OMNIBUS_AZURE_KEY_VAULT_URL OMNIBUS_AZURE_CERT_NAME
 
+  # On Windows the agent captures this hook's environment by running `buildkite-agent env dump`, a native
+  # program. Git Bash (MSYS2) rewrites values that look like POSIX paths when it starts one, so
+  # OMNIBUS_DS_PATH (e.g. /some/path) would reach Akeyless as C:/Program Files/Git/some/path and be rejected.
+  export MSYS2_ENV_CONV_EXCL="OMNIBUS_DS_PATH"
+
   if [[ -n "${BUILDKITE_ENV_FILE:-}" ]]; then
     {
       echo "AKEYLESS_ACCESS_ID=$AKEYLESS_ACCESS_ID"

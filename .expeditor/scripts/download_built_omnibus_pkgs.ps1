@@ -1,7 +1,8 @@
 $ErrorActionPreference = "Stop"
 
 Write-Host "--- Installing package from BuildKite"
-buildkite-agent artifact download "omnibus-ruby\chef\pkg\*.msi" . --step "${Env:OMNIBUS_BUILDER_KEY}"
+# Agent v4 stores Windows artifact paths with "/" separators, so the pattern must use "/" and not "\"
+buildkite-agent artifact download "omnibus-ruby/chef/pkg/*.msi" . --step "${Env:OMNIBUS_BUILDER_KEY}"
 
 if (Test-Path "omnibus-ruby\chef\pkg") {
     $package_file = (Get-ChildItem omnibus-ruby\chef\pkg\ -Filter "*.msi" | Select-Object -First 1).FullName
