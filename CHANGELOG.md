@@ -5,6 +5,7 @@ This changelog lists individual merged pull requests to Chef Infra Client and ge
 ## Unreleased
 
 #### Merged Pull Requests
+- prevent MSYS2 from rewriting the OMNIBUS_DS_PATH [#16638](https://github.com/chef/chef/pull/16638) ([muthuja](https://github.com/muthuja))
 - Fix RubyGems specs for AIX and SLES package tests [#16642](https://github.com/chef/chef/pull/16642) ([tpowell-progress](https://github.com/tpowell-progress))
 <!-- latest_release -->
 
@@ -12,6 +13,7 @@ This changelog lists individual merged pull requests to Chef Infra Client and ge
 ### Changes not yet released to stable
 
 #### Merged Pull Requests
+- prevent MSYS2 from rewriting the OMNIBUS_DS_PATH [#16638](https://github.com/chef/chef/pull/16638) ([muthuja](https://github.com/muthuja)) <!-- 18.12.1 -->
 - Fix RubyGems specs for AIX and SLES package tests [#16642](https://github.com/chef/chef/pull/16642) ([tpowell-progress](https://github.com/tpowell-progress)) <!-- 18.12.1 -->
 - chef-18: Restore esoteric platforms (plugin v0.2.111) and test chef-foundation 3.2.46 from stable [#16602](https://github.com/chef/chef/pull/16602) ([tpowell-progress](https://github.com/tpowell-progress)) <!-- 18.12.1 -->
 - CHEF-46386: Bump chef-powershell to 18.7.3 (chef-18) [#16629](https://github.com/chef/chef/pull/16629) ([neha-p6](https://github.com/neha-p6)) <!-- 18.12.0 -->
