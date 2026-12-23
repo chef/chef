@@ -67,7 +67,7 @@ RSpec.describe TargetIO::File do
     end
   end
 
-  context 'when a global method collides with a File method' do
+  context "when a global method collides with a File method" do
     before do
       Object.define_method(:chown) { |*_args| :global_chown }
     end
@@ -76,14 +76,14 @@ RSpec.describe TargetIO::File do
       Object.remove_method(:chown)
     end
 
-    it 'delegates to ::File when target mode is disabled' do
+    it "delegates to ::File when target mode is disabled" do
       allow(ChefConfig::Config).to receive(:target_mode?).and_return(false)
       expect(::File).to receive(:chown).with(1000, 1000, path).and_return(:local_chown)
 
       expect(described_class.chown(1000, 1000, path)).to eq(:local_chown)
     end
 
-    it 'delegates to TrainCompat::FileUtils when target mode is enabled' do
+    it "delegates to TrainCompat::FileUtils when target mode is enabled" do
       allow(ChefConfig::Config).to receive(:target_mode?).and_return(true)
       expect(TargetIO::TrainCompat::FileUtils).to receive(:chown).with(1000, 1000, path).and_return(:target_chown)
 

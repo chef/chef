@@ -7,8 +7,8 @@ module TargetIO
 
       method_names.uniq.each do |method_name|
         next if ancestors.any? do |ancestor|
-          ancestor.instance_methods(false).include?(method_name) ||
-            ancestor.private_instance_methods(false).include?(method_name)
+          ancestor.method_defined?(method_name, false) ||
+            ancestor.private_method_defined?(method_name, false)
         end
 
         klass.define_singleton_method(method_name) do |*args, **kwargs, &block|

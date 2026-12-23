@@ -14,33 +14,33 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-require 'spec_helper'
-require 'chef/target_io'
+require "spec_helper"
+require "chef/target_io"
 
-RSpec.describe 'TargetIO dispatch with global method collisions' do
+RSpec.describe "TargetIO dispatch with global method collisions" do
   before do
     allow(ChefConfig::Config).to receive(:target_mode?).and_return(true)
     allow(Chef).to receive(:run_context).and_return(double(transport_connection: double(os: double(unix?: true))))
   end
 
-  it 'routes IO reads to TrainCompat' do
+  it "routes IO reads to TrainCompat" do
     with_global_method(:read) do
-      expect(TargetIO::TrainCompat::IO).to receive(:read).with('/etc/hosts').and_return('remote')
-      expect(TargetIO::IO.read('/etc/hosts')).to eq('remote')
+      expect(TargetIO::TrainCompat::IO).to receive(:read).with("/etc/hosts").and_return("remote")
+      expect(TargetIO::IO.read("/etc/hosts")).to eq("remote")
     end
   end
 
-  it 'routes Etc lookups to TrainCompat' do
+  it "routes Etc lookups to TrainCompat" do
     with_global_method(:getpwnam) do
-      expect(TargetIO::TrainCompat::Etc).to receive(:getpwnam).with('chef').and_return(:remote)
-      expect(TargetIO::Etc.getpwnam('chef')).to eq(:remote)
+      expect(TargetIO::TrainCompat::Etc).to receive(:getpwnam).with("chef").and_return(:remote)
+      expect(TargetIO::Etc.getpwnam("chef")).to eq(:remote)
     end
   end
 
-  it 'routes Shadow lookups to TrainCompat' do
+  it "routes Shadow lookups to TrainCompat" do
     with_global_method(:getspnam) do
-      expect(TargetIO::TrainCompat::Shadow::Passwd).to receive(:getspnam).with('chef').and_return(:remote)
-      expect(TargetIO::Shadow::Passwd.getspnam('chef')).to eq(:remote)
+      expect(TargetIO::TrainCompat::Shadow::Passwd).to receive(:getspnam).with("chef").and_return(:remote)
+      expect(TargetIO::Shadow::Passwd.getspnam("chef")).to eq(:remote)
     end
   end
 

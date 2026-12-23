@@ -47,8 +47,8 @@ RSpec.describe TargetIO::Dir do
       end
     end
 
-    context 'when a global method collides with Dir.exist?' do
-      let(:path) { '/tmp/dir' }
+    context "when a global method collides with Dir.exist?" do
+      let(:path) { "/tmp/dir" }
 
       before do
         Object.define_method(:exist?) { |_path| :global_exist }
@@ -59,7 +59,7 @@ RSpec.describe TargetIO::Dir do
         Object.remove_method(:exist?)
       end
 
-      it 'checks the target directory' do
+      it "checks the target directory" do
         expect(TargetIO::TrainCompat::Dir).to receive(:directory?).with(path).and_return(true)
 
         expect(described_class.exist?(path)).to be true

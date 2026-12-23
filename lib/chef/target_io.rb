@@ -1,5 +1,5 @@
-require 'etc' unless defined?(::Etc)
-require 'fileutils' unless defined?(::FileUtils)
+require "etc" unless defined?(::Etc)
+require "fileutils" unless defined?(::FileUtils)
 
 require_relative "target_io/support"
 
@@ -15,7 +15,7 @@ require_relative "target_io/train_compat"
 
 file_methods = (::File.singleton_methods - Class.singleton_methods) +
   (::TargetIO::TrainCompat::File.singleton_methods - Class.singleton_methods) +
-  %i[gid group mode owner selinux_label uid]
+  %i{gid group mode owner selinux_label uid}
 fileutils_methods = (::FileUtils.singleton_methods - Module.singleton_methods) +
   (::TargetIO::TrainCompat::FileUtils.singleton_methods - Class.singleton_methods)
 dir_methods = (::Dir.singleton_methods - Class.singleton_methods) +
