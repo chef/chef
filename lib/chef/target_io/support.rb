@@ -2,6 +2,21 @@ require "tempfile" unless defined?(::Tempfile)
 
 module TargetIO
   module Support
+    def self.define_dispatch_methods(klass, method_names)
+      ancestors = klass.singleton_class.ancestors.take_while { |ancestor| ancestor != Class }
+
+      method_names.uniq.each do |method_name|
+        next if ancestors.any? do |ancestor|
+          ancestor.method_defined?(method_name, false) ||
+            ancestor.private_method_defined?(method_name, false)
+        end
+
+        klass.define_singleton_method(method_name) do |*args, **kwargs, &block|
+          method_missing(method_name, *args, **kwargs, &block)
+        end
+      end
+    end
+
     # "sudo" based connections need a staging area for file reading/writing
     def read_file(filename)
       accessible_file = filename
