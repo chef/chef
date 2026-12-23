@@ -20,6 +20,21 @@ ruby_block "verify System32 is in PATH" do
   end
 end
 
+ruby_block "verify PowerShell is detected" do
+  block do
+    languages = node["languages"]
+    powershell = languages && languages["powershell"]
+    version = powershell && powershell["version"]
+    minimum_version = Gem::Version.new("5.0.10018.0")
+    raise "PowerShell version was not detected by Ohai" unless version && Gem::Version.new(version) >= minimum_version
+  end
+end
+
+execute "invoke powershell.exe by relative name" do
+  command 'powershell.exe -NoLogo -NonInteractive -NoProfile -Command "exit 0"'
+  live_stream true
+end
+
 # Verify that native Windows system utilities work by relative name inside
 # powershell_script. This is the core scenario — without the fix, these fail
 # with "The term 'X' is not recognized as the name of a cmdlet..."
@@ -61,4 +76,11 @@ end
 execute "invoke ipconfig via execute resource" do
   command "ipconfig"
   live_stream true
+end
+
+dsc_resource "create a file through DSC" do
+  resource :File
+  property :Ensure, "Present"
+  property :DestinationPath, File.join(Chef::Config[:file_cache_path], "chef-46538-dsc-path.txt")
+  property :Contents, "Windows PowerShell PATH verified by dsc_resource"
 end
