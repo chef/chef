@@ -12,10 +12,10 @@ GIT
 
 GIT
   remote: https://github.com/chef/ohai.git
-  revision: 1722ab55f33a3ca4722a35668e60c80d17c24e04
+  revision: 6d9c9ac20a04bbb74f8075e50d6be1c5a57ae3fd
   branch: main
   specs:
-    ohai (19.1.56)
+    ohai (19.1.83)
       base64
       chef-config (>= 14.12, < 20)
       chef-utils (>= 16.0, < 20)
@@ -403,7 +403,7 @@ GEM
     parslet (2.0.0)
     pastel (0.8.0)
       tty-color (~> 0.5)
-    plist (3.7.2)
+    plist (3.7.3)
     prism (1.9.0)
     proxifier2 (1.1.0)
     pry (0.16.1)
