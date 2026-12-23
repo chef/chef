@@ -15,7 +15,7 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v7
-      - uses: danger/danger-js@14.1.0
+      - uses: danger/danger-js@14.2.0
         with:
           args: "--verbose --text-only -f"
         env:
