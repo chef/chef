@@ -121,6 +121,47 @@ describe Chef::Resource::Git do
     end
   end
 
+  context "when deploying from a SHA-256 repo" do
+    let(:sha256_repo) { "#{origin_repo_dir}/sha256" }
+    let(:sha256_head) { shell_out!("git", "rev-parse", "HEAD", cwd: sha256_repo).stdout.strip }
+
+    before(:each) do
+      # requires git 2.29+
+      if shell_out("git", "init", "--object-format=sha256", sha256_repo).error?
+        skip "git does not support SHA-256 repos"
+      end
+      shell_out!("git", "checkout", "-b", "main", cwd: sha256_repo)
+      shell_out!(
+        "git", "-c", "user.name=frodoTbaggins", "-c", "user.email=frodo@shire.org",
+        "commit", "--allow-empty", "-m", "initial commit", cwd: sha256_repo
+      )
+    end
+
+    it "doesn't update if up-to-date with a branch" do
+      git deploy_directory do
+        repository sha256_repo
+        revision "main"
+      end.should_be_updated
+      expect_revision_to_be("HEAD", sha256_head)
+      git deploy_directory do
+        repository sha256_repo
+        revision "main"
+      end.should_not_be_updated
+    end
+
+    it "checks out a full SHA revision, and doesn't update if up-to-date" do
+      git deploy_directory do
+        repository sha256_repo
+        revision sha256_head
+      end.should_be_updated
+      expect_revision_to_be("HEAD", sha256_head)
+      git deploy_directory do
+        repository sha256_repo
+        revision sha256_head
+      end.should_not_be_updated
+    end
+  end
+
   context "when deploying from a SHA revision" do
     it "checks out the expected revision ed18" do
       git deploy_directory do
