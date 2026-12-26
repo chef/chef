@@ -38,6 +38,8 @@ describe Chef::Provider::Git do
     @provider.current_resource = @current_resource
   end
 
+  let(:sha256_revision) { "9b4d8dc38dd471246e7cfb1c3c1ad14b0f2bee139b4d8dc38dd471246e7cfb1c" }
+
   after(:each) do
     Chef::Log.level = @original_log_level
   end
@@ -60,6 +62,20 @@ describe Chef::Provider::Git do
       @stdout = "9b4d8dc38dd471246e7cfb1c3c1ad14b0f2bee13\n"
       expect(@provider).to receive(:shell_out!).with("git rev-parse HEAD", { cwd: "/my/deploy/dir", returns: [0, 128], log_tag: "git[web2.0 app]" }).and_return(double("ShellOut result", stdout: @stdout))
       expect(@provider.find_current_revision).to eql("9b4d8dc38dd471246e7cfb1c3c1ad14b0f2bee13")
+    end
+
+    it "determines the current revision of a SHA-256 repo" do
+      expect(::File).to receive(:exist?).with("/my/deploy/dir/.git").and_return(true)
+      expect(@provider).to receive(:shell_out!).with("git rev-parse HEAD", { cwd: "/my/deploy/dir", returns: [0, 128], log_tag: "git[web2.0 app]" }).and_return(double("ShellOut result", stdout: "#{sha256_revision}\n"))
+      expect(@provider.find_current_revision).to eql(sha256_revision)
+    end
+
+    it "gives the current revision as nil when it is not a full SHA-1 or SHA-256" do
+      [39, 41, 63].each do |length|
+        allow(::File).to receive(:exist?).with("/my/deploy/dir/.git").and_return(true)
+        allow(@provider).to receive(:shell_out!).and_return(double("ShellOut result", stdout: "#{sha256_revision[0, length]}\n"))
+        expect(@provider.find_current_revision).to be_nil
+      end
     end
 
     it "gives the current revision as nil when there is no current revision" do
@@ -146,6 +162,18 @@ describe Chef::Provider::Git do
 
     it "returns resource.revision as is if revision is already a full SHA" do
       expect(@provider.target_revision).to eql("d35af14d41ae22b19da05d7d03a0bafc321b244c")
+    end
+
+    it "returns resource.revision as is if revision is already a full SHA-256" do
+      @resource.revision sha256_revision
+      expect(@provider).not_to receive(:shell_out!)
+      expect(@provider.target_revision).to eql(sha256_revision)
+    end
+
+    it "converts resource.revision from a branch to a SHA-256" do
+      @resource.revision "main"
+      expect(@provider).to receive(:shell_out!).with(@git_ls_remote + "\"main*\"", { log_tag: "git[web2.0 app]" }).and_return(double("ShellOut result", stdout: "#{sha256_revision}\trefs/heads/main\n"))
+      expect(@provider.target_revision).to eql(sha256_revision)
     end
 
     it "converts resource.revision from a tag to a SHA" do
@@ -724,6 +752,19 @@ describe Chef::Provider::Git do
     allow(::File).to receive(:directory?).with("/my/deploy").and_return(true)
     allow(@provider).to receive(:find_current_revision).and_return("d35af14d41ae22b19da05d7d03a0bafc321b244c")
     allow(@provider).to receive(:target_revision).and_return("d35af14d41ae22b19da05d7d03a0bafc321b244c")
+    expect(@provider).not_to receive(:fetch_updates)
+    expect(@provider).to receive(:add_remotes)
+    @provider.run_action(:sync)
+    expect(@resource).not_to be_updated
+  end
+
+  it "does not fetch any updates if a SHA-256 repo is already at the target revision" do
+    @resource.revision "main"
+    allow(::File).to receive(:exist?).with("/my/deploy/dir/.git").and_return(true)
+    allow(::File).to receive(:directory?).with("/my/deploy").and_return(true)
+    # don't stub find_current_revision, since it's what validates the SHA
+    allow(@provider).to receive(:shell_out!).with("git rev-parse HEAD", any_args).and_return(double("ShellOut result", stdout: "#{sha256_revision}\n"))
+    allow(@provider).to receive(:shell_out!).with(/^git ls-remote/, any_args).and_return(double("ShellOut result", stdout: "#{sha256_revision}\trefs/heads/main\n"))
     expect(@provider).not_to receive(:fetch_updates)
     expect(@provider).to receive(:add_remotes)
     @provider.run_action(:sync)
