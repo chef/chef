@@ -9,49 +9,52 @@ This changelog lists individual merged pull requests to Chef Infra Client and ge
 - Fix RubyGems specs for AIX and SLES package tests [#16642](https://github.com/chef/chef/pull/16642) ([tpowell-progress](https://github.com/tpowell-progress))
 <!-- latest_release -->
 
-<!-- release_rollup since=18.11.11 -->
+<!-- release_rollup since=18.12.1 -->
 ### Changes not yet released to stable
-
-#### Merged Pull Requests
-- prevent MSYS2 from rewriting the OMNIBUS_DS_PATH [#16638](https://github.com/chef/chef/pull/16638) ([muthuja](https://github.com/muthuja)) <!-- 18.12.1 -->
-- Fix RubyGems specs for AIX and SLES package tests [#16642](https://github.com/chef/chef/pull/16642) ([tpowell-progress](https://github.com/tpowell-progress)) <!-- 18.12.1 -->
-- chef-18: Restore esoteric platforms (plugin v0.2.111) and test chef-foundation 3.2.46 from stable [#16602](https://github.com/chef/chef/pull/16602) ([tpowell-progress](https://github.com/tpowell-progress)) <!-- 18.12.1 -->
-- CHEF-46386: Bump chef-powershell to 18.7.3 (chef-18) [#16629](https://github.com/chef/chef/pull/16629) ([neha-p6](https://github.com/neha-p6)) <!-- 18.12.0 -->
-- CHEF-36711: Re-enable AIX omnibus builds and tests [#16581](https://github.com/chef/chef/pull/16581) ([neha-p6](https://github.com/neha-p6)) <!-- 18.11.43 -->
-- Bump net-sftp from 4.1.1 to 4.2.0 [#16568](https://github.com/chef/chef/pull/16568) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.42 -->
-- Bump zlib from 3.2.4 to 3.3.0 [#16572](https://github.com/chef/chef/pull/16572) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.41 -->
-- CHEF-37827: Harden Chef 18 Chocolatey recovery [#16556](https://github.com/chef/chef/pull/16556) ([tpowell-progress](https://github.com/tpowell-progress)) <!-- 18.11.40 -->
-- Bump webmock from 3.34.0 to 3.36.0 [#16552](https://github.com/chef/chef/pull/16552) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.39 -->
-- [Chef18]]CHEF-43947: Remove MSYS brotli from Windows package (CVE-2026-111497) [#16525](https://github.com/chef/chef/pull/16525) ([neha-p6](https://github.com/neha-p6)) <!-- 18.11.38 -->
-- Bump concurrent-ruby from 1.3.7 to 1.3.8 [#16214](https://github.com/chef/chef/pull/16214) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.37 -->
-- Bump corefoundation from 0.3.13 to 0.3.19 [#16166](https://github.com/chef/chef/pull/16166) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.36 -->
-- Bump chef-vault from 4.2.12 to 4.2.16 [#16530](https://github.com/chef/chef/pull/16530) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.35 -->
-- Bump addressable from 2.9.0 to 2.9.2 [#16467](https://github.com/chef/chef/pull/16467) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.34 -->
-- Bump webmock from 3.26.2 to 3.34.0 [#16434](https://github.com/chef/chef/pull/16434) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.33 -->
-- Bump zlib from 3.2.3 to 3.2.4 [#16424](https://github.com/chef/chef/pull/16424) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.32 -->
-- Restore Knife net-ssh upper bound on chef-18 [#16531](https://github.com/chef/chef/pull/16531) ([tpowell-progress](https://github.com/tpowell-progress)) <!-- 18.11.31 -->
-- Bump win32-certstore from 0.6.16 to 0.6.22 [#16474](https://github.com/chef/chef/pull/16474) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.30 -->
-- Bump actions/upload-artifact from 4 to 7 [#16408](https://github.com/chef/chef/pull/16408) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.29 -->
-- [CHEF-37827] Choco installer audit and updates [#16523](https://github.com/chef/chef/pull/16523) ([johnmccrae](https://github.com/johnmccrae)) <!-- 18.11.28 -->
-- Bump net-ssh from 7.3.8 to 7.3.10 [#16484](https://github.com/chef/chef/pull/16484) ([dependabot[bot]](https://github.com/dependabot[bot])) <!-- 18.11.27 -->
-- CHEF-38501: Fix ArgumentError when dsc_resource sets sensitive true (chef-18 backport) [#16391](https://github.com/chef/chef/pull/16391) ([neha-p6](https://github.com/neha-p6)) <!-- 18.11.26 -->
-- Fix macOS CI: remove login true from homebrew_cask to avoid Homebrew setgid SecurityError (chef-18 backport) [#16393](https://github.com/chef/chef/pull/16393) ([neha-p6](https://github.com/neha-p6)) <!-- 18.11.25 -->
-- [chef-18] update sbom generation pipeline [#16378](https://github.com/chef/chef/pull/16378) ([rishichawda](https://github.com/rishichawda)) <!-- 18.11.24 -->
-- Fix debian-11 kitchen (dokken) apt-get update failure from expired bullseye-security (backport of #16360 to chef-18) [#16374](https://github.com/chef/chef/pull/16374) ([neha-p6](https://github.com/neha-p6)) <!-- 18.11.23 -->
-- Trust Homebrew tap before tapping (backport of #16367 to chef-18) [#16373](https://github.com/chef/chef/pull/16373) ([neha-p6](https://github.com/neha-p6)) <!-- 18.11.22 -->
-- Removing the Docker downgrade [#16285](https://github.com/chef/chef/pull/16285) ([johnmccrae](https://github.com/johnmccrae)) <!-- 18.11.21 -->
-- Updating FFI [#16284](https://github.com/chef/chef/pull/16284) ([johnmccrae](https://github.com/johnmccrae)) <!-- 18.11.20 -->
-- Update digi cert token test muthuja [#16229](https://github.com/chef/chef/pull/16229) ([muthuja](https://github.com/muthuja)) <!-- 18.11.19 -->
-- Correcting the Kitchen windows tests [#16279](https://github.com/chef/chef/pull/16279) ([johnmccrae](https://github.com/johnmccrae)) <!-- 18.11.18 -->
-- Bump omnibus submodule for license_scout 1.4.4 [#16256](https://github.com/chef/chef/pull/16256) ([tpowell-progress](https://github.com/tpowell-progress)) <!-- 18.11.17 -->
-- CVE-2026-41316 - Huge upgrade for Erb [#16237](https://github.com/chef/chef/pull/16237) ([johnmccrae](https://github.com/johnmccrae)) <!-- 18.11.16 -->
-- CVE-2026-27820 - Huge upgrade for Zlib  [#16236](https://github.com/chef/chef/pull/16236) ([johnmccrae](https://github.com/johnmccrae)) <!-- 18.11.15 -->
-- [Chef18][CookbookManifest] Add relative directory cache [#16215](https://github.com/chef/chef/pull/16215) ([dafyddcrosby](https://github.com/dafyddcrosby)) <!-- 18.11.14 -->
-- Caught a number of failure points and corrected them [#16209](https://github.com/chef/chef/pull/16209) ([johnmccrae](https://github.com/johnmccrae)) <!-- 18.11.13 -->
-- Chocolately nupkg files not installing correctly from custom url [#16206](https://github.com/chef/chef/pull/16206) ([johnmccrae](https://github.com/johnmccrae)) <!-- 18.11.12 -->
 <!-- release_rollup -->
 
 <!-- latest_stable_release -->
+## [v18.12.1](https://github.com/chef/chef/tree/v18.12.1) (2026-12-28)
+
+#### Merged Pull Requests
+- Chocolately nupkg files not installing correctly from custom url [#16206](https://github.com/chef/chef/pull/16206) ([johnmccrae](https://github.com/johnmccrae))
+- Caught a number of failure points and corrected them [#16209](https://github.com/chef/chef/pull/16209) ([johnmccrae](https://github.com/johnmccrae))
+- [Chef18][CookbookManifest] Add relative directory cache [#16215](https://github.com/chef/chef/pull/16215) ([dafyddcrosby](https://github.com/dafyddcrosby))
+- CVE-2026-27820 - Huge upgrade for Zlib  [#16236](https://github.com/chef/chef/pull/16236) ([johnmccrae](https://github.com/johnmccrae))
+- CVE-2026-41316 - Huge upgrade for Erb [#16237](https://github.com/chef/chef/pull/16237) ([johnmccrae](https://github.com/johnmccrae))
+- Bump omnibus submodule for license_scout 1.4.4 [#16256](https://github.com/chef/chef/pull/16256) ([tpowell-progress](https://github.com/tpowell-progress))
+- Correcting the Kitchen windows tests [#16279](https://github.com/chef/chef/pull/16279) ([johnmccrae](https://github.com/johnmccrae))
+- Update digi cert token test muthuja [#16229](https://github.com/chef/chef/pull/16229) ([muthuja](https://github.com/muthuja))
+- Updating FFI [#16284](https://github.com/chef/chef/pull/16284) ([johnmccrae](https://github.com/johnmccrae))
+- Removing the Docker downgrade [#16285](https://github.com/chef/chef/pull/16285) ([johnmccrae](https://github.com/johnmccrae))
+- Trust Homebrew tap before tapping (backport of #16367 to chef-18) [#16373](https://github.com/chef/chef/pull/16373) ([neha-p6](https://github.com/neha-p6))
+- Fix debian-11 kitchen (dokken) apt-get update failure from expired bullseye-security (backport of #16360 to chef-18) [#16374](https://github.com/chef/chef/pull/16374) ([neha-p6](https://github.com/neha-p6))
+- [chef-18] update sbom generation pipeline [#16378](https://github.com/chef/chef/pull/16378) ([rishichawda](https://github.com/rishichawda))
+- Fix macOS CI: remove login true from homebrew_cask to avoid Homebrew setgid SecurityError (chef-18 backport) [#16393](https://github.com/chef/chef/pull/16393) ([neha-p6](https://github.com/neha-p6))
+- CHEF-38501: Fix ArgumentError when dsc_resource sets sensitive true (chef-18 backport) [#16391](https://github.com/chef/chef/pull/16391) ([neha-p6](https://github.com/neha-p6))
+- Bump net-ssh from 7.3.8 to 7.3.10 [#16484](https://github.com/chef/chef/pull/16484) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- [CHEF-37827] Choco installer audit and updates [#16523](https://github.com/chef/chef/pull/16523) ([johnmccrae](https://github.com/johnmccrae))
+- Bump actions/upload-artifact from 4 to 7 [#16408](https://github.com/chef/chef/pull/16408) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- Bump win32-certstore from 0.6.16 to 0.6.22 [#16474](https://github.com/chef/chef/pull/16474) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- Restore Knife net-ssh upper bound on chef-18 [#16531](https://github.com/chef/chef/pull/16531) ([tpowell-progress](https://github.com/tpowell-progress))
+- Bump zlib from 3.2.3 to 3.2.4 [#16424](https://github.com/chef/chef/pull/16424) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- Bump webmock from 3.26.2 to 3.34.0 [#16434](https://github.com/chef/chef/pull/16434) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- Bump addressable from 2.9.0 to 2.9.2 [#16467](https://github.com/chef/chef/pull/16467) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- Bump chef-vault from 4.2.12 to 4.2.16 [#16530](https://github.com/chef/chef/pull/16530) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- Bump corefoundation from 0.3.13 to 0.3.19 [#16166](https://github.com/chef/chef/pull/16166) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- Bump concurrent-ruby from 1.3.7 to 1.3.8 [#16214](https://github.com/chef/chef/pull/16214) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- [Chef18]]CHEF-43947: Remove MSYS brotli from Windows package (CVE-2026-111497) [#16525](https://github.com/chef/chef/pull/16525) ([neha-p6](https://github.com/neha-p6))
+- Bump webmock from 3.34.0 to 3.36.0 [#16552](https://github.com/chef/chef/pull/16552) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- CHEF-37827: Harden Chef 18 Chocolatey recovery [#16556](https://github.com/chef/chef/pull/16556) ([tpowell-progress](https://github.com/tpowell-progress))
+- Bump zlib from 3.2.4 to 3.3.0 [#16572](https://github.com/chef/chef/pull/16572) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- Bump net-sftp from 4.1.1 to 4.2.0 [#16568](https://github.com/chef/chef/pull/16568) ([dependabot[bot]](https://github.com/dependabot[bot]))
+- CHEF-36711: Re-enable AIX omnibus builds and tests [#16581](https://github.com/chef/chef/pull/16581) ([neha-p6](https://github.com/neha-p6))
+- CHEF-46386: Bump chef-powershell to 18.7.3 (chef-18) [#16629](https://github.com/chef/chef/pull/16629) ([neha-p6](https://github.com/neha-p6))
+- chef-18: Restore esoteric platforms (plugin v0.2.111) and test chef-foundation 3.2.46 from stable [#16602](https://github.com/chef/chef/pull/16602) ([tpowell-progress](https://github.com/tpowell-progress))
+- Fix RubyGems specs for AIX and SLES package tests [#16642](https://github.com/chef/chef/pull/16642) ([tpowell-progress](https://github.com/tpowell-progress))
+- prevent MSYS2 from rewriting the OMNIBUS_DS_PATH [#16638](https://github.com/chef/chef/pull/16638) ([muthuja](https://github.com/muthuja))
+<!-- latest_stable_release -->
+
 ## [v18.11.11](https://github.com/chef/chef/tree/v18.11.11) (2026-07-13)
 
 #### Merged Pull Requests
@@ -160,7 +163,6 @@ This changelog lists individual merged pull requests to Chef Infra Client and ge
 - Suppress future dependabot ffi &gt;= 1.17 on chef-18 [#16175](https://github.com/chef/chef/pull/16175) ([tpowell-progress](https://github.com/tpowell-progress))
 - Bump actions/labeler from 6.1.0 to 6.2.0 [#16186](https://github.com/chef/chef/pull/16186) ([dependabot[bot]](https://github.com/dependabot[bot]))
 - Bump omnibus submodule to include msys-openssl removal fix [#16192](https://github.com/chef/chef/pull/16192) ([neha-p6](https://github.com/neha-p6))
-<!-- latest_stable_release -->
 
 ## [v18.10.17](https://github.com/chef/chef/tree/v18.10.17) (2026-02-25)
 

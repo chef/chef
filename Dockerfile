@@ -18,7 +18,7 @@ FROM busybox
 LABEL maintainer="Chef Software, Inc. <docker@chef.io>"
 
 ARG CHANNEL=stable
-ARG VERSION=18.11.11
+ARG VERSION=18.12.1
 ARG ARCH=x86_64
 ARG PKG_VERSION=9
 
