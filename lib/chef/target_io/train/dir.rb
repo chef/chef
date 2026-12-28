@@ -21,6 +21,10 @@ module TargetIO
           ::TargetIO::File.directory? dir_name
         end
 
+        def exist?(dir_name)
+          directory?(dir_name)
+        end
+
         def entries(dirname)
           cmd = "ls -1a #{dirname}"
           output = run_command(cmd).stdout

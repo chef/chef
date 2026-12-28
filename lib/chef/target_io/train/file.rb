@@ -6,6 +6,10 @@ module TargetIO
       class << self
         include TargetIO::Support
 
+        def chown(*args, **kwargs, &block)
+          method_missing(:chown, *args, **kwargs, &block)
+        end
+
         def foreach(name)
           raise "TargetIO does not implement block-less File.foreach yet" unless block_given?
 
