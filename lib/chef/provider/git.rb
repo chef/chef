@@ -391,7 +391,7 @@ class Chef
       end
 
       def sha_hash?(string)
-        string =~ /^[0-9a-f]{40}$/
+        string =~ /^(?:[0-9a-f]{40}|[0-9a-f]{64})$/
       end
 
       # Returns a message for sensitive repository URL if sensitive is true otherwise
