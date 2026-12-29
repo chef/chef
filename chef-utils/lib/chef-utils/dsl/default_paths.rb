@@ -42,6 +42,13 @@ module ChefUtils
         [ __ruby_bindir, __gem_bindir ].compact.each do |path|
           new_paths = [ path ] + new_paths unless new_paths.include?(path)
         end
+        if ChefUtils.windows?
+          # Keep the system PowerShell directory behind existing PATH entries so a
+          # package-provided powershell.exe remains preferred.
+          powershell_path = __windows_powershell_path
+          powershell_key = __windows_path_key(powershell_path)
+          new_paths << powershell_path unless new_paths.any? { |path| __windows_path_key(path) == powershell_key }
+        end
         unless ChefUtils.windows?
           __default_paths.each do |path|
             new_paths << path unless new_paths.include?(path)
@@ -56,6 +63,11 @@ module ChefUtils
         path.tr("/", "\\").sub(/\\+\z/, "").downcase
       end
 
+      def __windows_powershell_path
+        system_root = ENV.fetch("SystemRoot", 'C:\Windows')
+        "#{system_root}\\System32\\WindowsPowerShell\\v1.0"
+      end
+
       def __default_paths
         if ChefUtils.windows?
           # On Windows with Habitat-based packaging (Chef 19+), the Habitat launcher
@@ -64,9 +76,8 @@ module ChefUtils
           # (an OS-level env var set by Windows itself, always present and unaffected
           # by Habitat's PATH overwrite), mirroring what Linux already does for
           # /usr/bin, /sbin, etc.
-          # Note: we intentionally do NOT add WindowsPowerShell here because Chef 19
-          # (Habitat-based) ships its own bundled PowerShell and adding the system
-          # PowerShell path could cause version conflicts.
+          # Windows PowerShell is appended separately as a fallback so it does not
+          # override a package-provided executable.
           system_root = ENV.fetch("SystemRoot", 'C:\Windows')
           [
             "#{system_root}\\System32",

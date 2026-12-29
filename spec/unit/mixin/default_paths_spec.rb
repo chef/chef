@@ -87,7 +87,9 @@ describe Chef::Mixin::DefaultPaths do
       stub_const("ENV", ENV.to_hash.merge("SystemRoot" => 'C:\Windows'))
       env = { "PATH" => "C:\\mr\\softie;C:\\Windows\\System32" }
       @default_paths.enforce_default_paths(env)
-      expect(env["PATH"]).to eq("#{gem_bindir};#{ruby_bindir};C:\\Windows\\System32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\mr\\softie")
+      expect(env["PATH"]).to eq(
+        "#{gem_bindir};#{ruby_bindir};C:\\Windows\\System32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\mr\\softie;C:\\Windows\\System32\\WindowsPowerShell\\v1.0"
+      )
     end
 
     context "on Windows with Habitat-based packaging (Chef 19+)" do
@@ -127,12 +129,24 @@ describe Chef::Mixin::DefaultPaths do
         expect(env["PATH"]).to include('D:\WinOS\System32')
         expect(env["PATH"]).to include('D:\WinOS')
         expect(env["PATH"]).to include('D:\WinOS\System32\Wbem')
+        expect(env["PATH"]).to include('D:\WinOS\System32\WindowsPowerShell\v1.0')
       end
 
-      it "does not add Windows PowerShell system path (Chef 19 ships its own PowerShell)" do
-        env = { "PATH" => 'C:\hab\pkgs\ruby\bin' }
+      it "appends Windows PowerShell after existing Habitat paths" do
+        env = { "PATH" => 'C:\hab\pkgs\ruby\bin;C:\hab\pkgs\custom\bin' }
         @default_paths.enforce_default_paths(env)
-        expect(env["PATH"]).not_to include("WindowsPowerShell")
+        path_entries = env["PATH"].split(";")
+
+        expect(path_entries.last).to eq('C:\Windows\System32\WindowsPowerShell\v1.0')
+        expect(path_entries.index('C:\hab\pkgs\custom\bin')).to be < path_entries.index(path_entries.last)
+      end
+
+      it "does not duplicate Windows PowerShell when it already exists in PATH" do
+        env = { "PATH" => 'C:\hab\pkgs\ruby\bin;C:/WINDOWS/System32/WindowsPowerShell/v1.0/' }
+        @default_paths.enforce_default_paths(env)
+        path_keys = env["PATH"].split(";").map { |path| path.tr("/", "\\").sub(/\\+\z/, "").downcase }
+
+        expect(path_keys.count('c:\windows\system32\windowspowershell\v1.0')).to eq(1)
       end
 
       it "falls back to C:\\Windows if SystemRoot is not set" do
@@ -140,6 +154,7 @@ describe Chef::Mixin::DefaultPaths do
         env = { "PATH" => 'C:\hab\pkgs\ruby\bin' }
         @default_paths.enforce_default_paths(env)
         expect(env["PATH"]).to include('C:\Windows\System32')
+        expect(env["PATH"]).to include('C:\Windows\System32\WindowsPowerShell\v1.0')
       end
     end
   end
