@@ -12,10 +12,10 @@ GIT
 
 GIT
   remote: https://github.com/chef/ohai.git
-  revision: 1722ab55f33a3ca4722a35668e60c80d17c24e04
+  revision: 1c5be0e16bd01bdb6904e6c5c13105dd9a209784
   branch: main
   specs:
-    ohai (19.1.56)
+    ohai (19.1.86)
       base64
       chef-config (>= 14.12, < 20)
       chef-utils (>= 16.0, < 20)
@@ -388,7 +388,7 @@ GEM
       net-ssh (>= 2.6.5, < 9.0.0)
     net-sftp (4.2.1)
       net-ssh (>= 5.0.0, < 9.0.0)
-    net-ssh (7.3.10)
+    net-ssh (7.3.11)
       logger
     netrc (0.11.0)
     nori (2.9.1)
@@ -403,7 +403,7 @@ GEM
     parslet (2.0.0)
     pastel (0.8.0)
       tty-color (~> 0.5)
-    plist (3.7.2)
+    plist (3.7.3)
     prism (1.9.0)
     proxifier2 (1.1.0)
     pry (0.16.1)
