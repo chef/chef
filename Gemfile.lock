@@ -403,7 +403,7 @@ GEM
     parslet (2.0.0)
     pastel (0.8.0)
       tty-color (~> 0.5)
-    plist (3.7.2)
+    plist (3.7.3)
     prism (1.9.0)
     proxifier2 (1.1.0)
     pry (0.16.1)
