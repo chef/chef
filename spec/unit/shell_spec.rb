@@ -18,6 +18,12 @@
 require "spec_helper"
 require "ostruct"
 
+begin
+  require "irb"
+rescue LoadError
+  # chef-shell itself is only usable with irb loaded by its own binary.
+end
+
 describe Shell do
   let(:object_test_harness) do
     Proc.new do
@@ -208,6 +214,22 @@ describe Shell do
     it "creates a help banner with the command descriptions" do
       expect(@chef_object.help_banner).to match(/^\|\ Command\s+\|\ Description\s*$/)
       expect(@chef_object.help_banner).to match(/^\|\ rspec_method\s+\|\ rspecin\'\s*$/)
+    end
+  end
+
+  describe "the IRB help command" do
+    before do
+      skip "IRB::Command is not available" unless defined?(IRB::Command::Help)
+    end
+
+    it "leaves `help` to chef-shell's own help method" do
+      Shell.remove_irb_help_alias
+      expect(IRB::Command.load_command(:help)).to be_nil
+    end
+
+    it "keeps IRB's own help command reachable as `irb_help`" do
+      Shell.remove_irb_help_alias
+      expect(IRB::Command.load_command(:irb_help)).to eq(IRB::Command::Help)
     end
   end
 
