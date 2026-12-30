@@ -61,12 +61,13 @@ class Chef
     private
 
     def checksum_file(file, digest)
-      File.open(file, "rb") { |f| checksum_io(f, digest) }
+      digest.file(file).hexdigest
     end
 
     def checksum_io(io, digest)
-      while chunk = io.read(1024 * 8)
-        digest.update(chunk)
+      buf = String.new(capacity: 16384)
+      while io.read(16384, buf)
+        digest.update(buf)
       end
       digest.hexdigest
     end
