@@ -5,6 +5,16 @@ require_relative "../property"
 class Chef
   module Mixin
     module Properties
+      @properties_generation = 0
+
+      class << self
+        attr_reader :properties_generation
+
+        def bump_properties_generation!
+          @properties_generation += 1
+        end
+      end
+
       module ClassMethods
         #
         # The list of properties defined on this resource.
@@ -19,9 +29,13 @@ class Chef
         #
         def properties(include_superclass = true)
           if include_superclass
+            gen = Properties.properties_generation
+            return @all_properties_cache if @all_properties_gen == gen && @all_properties_cache
+
             result = {}
             ancestors.reverse_each { |c| result.merge!(c.properties(false)) if c.respond_to?(:properties) }
-            result
+            @all_properties_gen = gen
+            @all_properties_cache = result.freeze
           else
             @properties ||= {}
           end
@@ -131,6 +145,7 @@ class Chef
 
           local_properties = properties(false)
           local_properties[name] = property
+          Properties.bump_properties_generation!
 
           property.emit_dsl
         end
@@ -277,7 +292,7 @@ class Chef
         # This method returns list of sensitive properties
         # @return [Array<Property>] All sensitive properties.
         def sensitive_properties
-          properties.values.empty? ? [] : properties.values.select(&:sensitive?)
+          properties.values.select(&:sensitive?)
         end
 
         # Returns the name of the name property.  Returns nil if there is no name property.
@@ -290,11 +305,23 @@ class Chef
 
         def included(other)
           other.extend ClassMethods
+          Properties.bump_properties_generation!
+        end
+
+        def prepended(other)
+          other.extend ClassMethods
+          Properties.bump_properties_generation!
         end
       end
 
       def self.included(other)
         other.extend ClassMethods
+        bump_properties_generation!
+      end
+
+      def self.prepended(other)
+        other.extend ClassMethods
+        bump_properties_generation!
       end
 
       include Chef::Mixin::ParamsValidate

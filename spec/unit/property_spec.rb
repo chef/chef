@@ -1338,4 +1338,55 @@ describe "Chef::Resource.property" do
       thing_two_resource.copy_properties_from(thing_three_resource)
     end
   end
+
+  context "properties caching" do
+    let(:parent_class) do
+      Class.new(Chef::Resource) do
+        property :parent_prop, String, default: "parent"
+      end
+    end
+
+    let(:child_class) do
+      Class.new(parent_class) do
+        property :child_prop, String, default: "child"
+      end
+    end
+
+    it "returns the same frozen Hash instance across repeated calls" do
+      first = child_class.properties
+      second = child_class.properties
+      expect(first).to equal(second)
+      expect(first).to be_frozen
+    end
+
+    it "invalidates the cache when a property is added to a superclass" do
+      expect(child_class.properties.keys).to include(:parent_prop, :child_prop)
+      expect(child_class.properties.keys).not_to include(:late_parent_prop)
+
+      parent_class.property :late_parent_prop, String, default: "late"
+      expect(child_class.properties.keys).to include(:late_parent_prop)
+    end
+
+    it "invalidates the cache when a module defining properties is included" do
+      expect(child_class.properties.keys).not_to include(:included_prop)
+
+      mod = Module.new do
+        include Chef::Mixin::Properties
+        property :included_prop, String, default: "inc"
+      end
+      child_class.include(mod)
+      expect(child_class.properties.keys).to include(:included_prop)
+    end
+
+    it "invalidates the cache when a module defining properties is prepended" do
+      expect(child_class.properties.keys).not_to include(:prepended_prop)
+
+      mod = Module.new do
+        include Chef::Mixin::Properties
+        property :prepended_prop, String, default: "prep"
+      end
+      child_class.prepend(mod)
+      expect(child_class.properties.keys).to include(:prepended_prop)
+    end
+  end
 end
