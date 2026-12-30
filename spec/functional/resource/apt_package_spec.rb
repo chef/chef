@@ -288,6 +288,58 @@ describe Chef::Resource::AptPackage, metadata do
       end # installing w/ preseed
     end # when package not installed
 
+    context "with a local package file that depends on a package in the repository" do
+      let(:tmpdir) { Dir.mktmpdir }
+      let(:deb) { File.join(tmpdir, "local.deb") }
+
+      let(:package_resource) do
+        r = base_resource
+        r.package_name("chef-integration-test-local")
+        r.source(deb)
+        r
+      end
+
+      before do
+        build_dir = File.join(tmpdir, "build")
+        FileUtils.mkdir_p(File.join(build_dir, "DEBIAN"))
+        File.write(File.join(build_dir, "DEBIAN/control"), <<~CONTROL)
+          Package: chef-integration-test-local
+          Version: 1.0-1
+          Architecture: all
+          Maintainer: Chef <nobody@example.com>
+          Depends: chef-integration-test
+          Description: Chef integration test for installing a local file with apt
+        CONTROL
+        FileUtils.chmod(0755, [ tmpdir, build_dir, File.join(build_dir, "DEBIAN") ])
+        shell_out!("dpkg-deb", "-b", build_dir, deb)
+      end
+
+      # this has to run before the outer hook, which removes the dependency
+      after do
+        shell_out!("dpkg", "-P", "chef-integration-test-local")
+        FileUtils.rm_rf(tmpdir)
+      end
+
+      %i{install upgrade}.each do |action|
+        it "installs the file and its dependency with action :#{action}, once" do
+          package_resource.run_action(action)
+          expect(package_resource).to be_updated_by_last_action
+          expect(shell_out!("dpkg -s chef-integration-test-local").stdout).to match(/^Status: install ok installed/)
+          expect(shell_out!("dpkg -s chef-integration-test").stdout).to match(/^Status: install ok installed/)
+
+          package_resource.run_action(action)
+          expect(package_resource).not_to be_updated_by_last_action
+        end
+      end
+
+      it "removes the package with action :remove" do
+        package_resource.run_action(:install)
+        package_resource.run_action(:remove)
+        expect(package_resource).to be_updated_by_last_action
+        expect(shell_out("dpkg -s chef-integration-test-local").stdout).not_to match(/^Status: install ok installed/)
+      end
+    end
+
     context "and the desired version of the package is installed" do
 
       before do

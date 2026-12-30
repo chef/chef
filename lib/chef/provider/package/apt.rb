@@ -36,7 +36,7 @@ class Chef
 
         def load_current_resource
           @current_resource = Chef::Resource::AptPackage.new(new_resource.name)
-          current_resource.package_name(new_resource.package_name)
+          current_resource.package_name(source_package_name || new_resource.package_name)
           current_resource.version(get_current_versions)
           current_resource
         end
@@ -44,9 +44,15 @@ class Chef
         def define_resource_requirements
           super
 
-          requirements.assert(:all_actions) do |a|
-            a.assertion { !new_resource.source }
-            a.failure_message Chef::Exceptions::Package, "apt package provider cannot handle source property. Use dpkg provider instead"
+          requirements.assert(:install, :upgrade) do |a|
+            a.assertion { !new_resource.source || source_file_exist? }
+            a.failure_message Chef::Exceptions::Package, "#{new_resource} source file does not exist: #{new_resource.source}"
+            a.whyrun "Assuming it would have been previously created."
+          end
+
+          requirements.assert(:install, :upgrade) do |a|
+            a.assertion { !source_file_exist? || new_resource.version.nil? || new_version_array == [source_package_version] }
+            a.failure_message Chef::Exceptions::Package, "#{new_resource} version #{new_resource.version} was requested, but #{new_resource.source} contains version #{source_package_version}"
           end
         end
 
@@ -73,11 +79,11 @@ class Chef
         end
 
         def packages_all_locked?(names, versions)
-          names.all? { |n| locked_packages.include? n }
+          names.all? { |n| locked_packages.include?(source_package_name || n) }
         end
 
         def packages_all_unlocked?(names, versions)
-          names.all? { |n| !locked_packages.include? n }
+          names.all? { |n| !locked_packages.include?(source_package_name || n) }
         end
 
         def locked_packages
@@ -89,9 +95,14 @@ class Chef
         end
 
         def install_package(name, version)
-          package_name = name.zip(version).map do |n, v|
-            package_data[n][:virtual] ? n : "#{n}=#{v}"
-          end
+          package_name =
+            if new_resource.source
+              [ source_path ]
+            else
+              name.zip(version).map do |n, v|
+                package_data[n][:virtual] ? n : "#{n}=#{v}"
+              end
+            end
           dgrade = "--allow-downgrades" if supports_allow_downgrade? && allow_downgrade
           run_noninteractive("apt-get", "-q", "-y", dgrade, config_file_options, default_release_options, options, "install", package_name)
         end
@@ -124,8 +135,40 @@ class Chef
 
         private
 
+        # @return [Boolean] true if a source was specified and the file exists
+        def source_file_exist?
+          !!new_resource.source && ::TargetIO::File.exist?(new_resource.source)
+        end
+
+        # apt-get only treats an argument as a file, rather than as the name of a package, if it
+        # starts with a path.
+        #
+        # @return [String] path to the source file in a form that apt-get accepts
+        def source_path
+          ::File.absolute_path?(new_resource.source) ? new_resource.source : "./#{new_resource.source}"
+        end
+
+        # @return [Array<String>] name and version of the package in the source file, empty if there is no such file
+        def source_package_info
+          @source_package_info ||=
+            source_file_exist? ? shell_out!("dpkg-deb", "-W", new_resource.source).stdout.strip.split("\t") : []
+        end
+
+        # @return [String, nil] name of the package in the source file
+        def source_package_name
+          source_package_info[0]
+        end
+
+        # @return [String, nil] version of the package in the source file
+        def source_package_version
+          source_package_info[1]
+        end
+
         # @return [String] package name with or without anchors attached to it.
         def resolve_package(pkg)
+          # a package file names exactly one package, so never let apt treat that name as a pattern
+          return "^#{Regexp.escape(pkg)}$" if new_resource.source
+
           new_resource.anchor_package_regex ? "^#{pkg}$" : pkg
         end
 
@@ -241,6 +284,11 @@ class Chef
         end
 
         def package_data_for(pkg)
+          if source_file_exist?
+            current_version, = resolve_package_versions(source_package_name)
+            return { current_version: current_version, candidate_version: source_package_version, virtual: false }
+          end
+
           virtual           = false
           current_version   = nil
           candidate_version = nil

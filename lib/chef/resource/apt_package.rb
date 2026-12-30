@@ -72,6 +72,16 @@ class Chef
         anchor_package_regex true
       end
       ```
+
+      **Install a local package file and its dependencies**:
+
+      Unlike the **dpkg_package** resource, the apt_package resource also installs the packages that the file depends on.
+
+      ```ruby
+      apt_package 'software' do
+        source '/tmp/software_1.0-1_amd64.deb'
+      end
+      ```
       DOC
 
       description "Use the **apt_package** resource to manage packages on Debian, Ubuntu, and other platforms that use the APT package system."
