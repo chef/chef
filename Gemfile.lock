@@ -1,23 +1,4 @@
 GIT
-  remote: https://github.com/chef/ohai.git
-  revision: 31b00ef92cad7d3d229ae609a87af41574781076
-  branch: 18-stable
-  specs:
-    ohai (18.2.20)
-      chef-config (>= 14.12, < 19)
-      chef-utils (>= 16.0, < 19)
-      ffi (~> 1.9, <= 1.18.0)
-      ffi-yajl (>= 2.2, < 4.0)
-      ipaddress
-      mixlib-cli (>= 1.7.0)
-      mixlib-config (>= 2.0, < 4.0)
-      mixlib-log (>= 2.0.1, < 4.0)
-      mixlib-shellout (~> 3.2, >= 3.2.5)
-      plist (~> 3.1)
-      train-core
-      wmi-lite (~> 1.0)
-
-GIT
   remote: https://github.com/chef/rest-client
   revision: 4725c8b5ae09b3f6b968831beae27503f1261ea9
   branch: jfm/ucrt_update1
@@ -35,6 +16,26 @@ GIT
   branch: lcg/ruby-3.0
   specs:
     ruby-shadow (2.5.0)
+
+GIT
+  remote: https://github.com/tas50/ohai.git
+  revision: 731a49dec9e9b5b320ef1c10523e4e384fb8b616
+  ref: 731a49dec9e9b5b320ef1c10523e4e384fb8b616
+  specs:
+    ohai (19.1.109)
+      base64
+      chef-config (>= 14.12, < 20)
+      chef-utils (>= 16.0, < 20)
+      ffi (>= 1.15.5)
+      ffi-yajl (>= 2.2, < 4.0, != 3.0.0)
+      ipaddress
+      mixlib-cli (>= 1.7.0)
+      mixlib-config (>= 2.0, < 4.0)
+      mixlib-log (>= 2.0.1, < 4.0)
+      mixlib-shellout (>= 3.3.6, < 3.5.0)
+      plist (~> 3.1)
+      train-core
+      wmi-lite (~> 1.0)
 
 PATH
   remote: .
@@ -64,7 +65,7 @@ PATH
       mixlib-shellout (>= 3.1.1, < 4.0)
       net-ftp
       net-sftp (>= 2.1.2, < 5.0)
-      ohai (~> 18.0)
+      ohai (>= 18.0, < 20)
       plist (~> 3.2)
       proxifier2 (~> 1.1)
       syslog-logger (~> 1.6)
@@ -102,7 +103,7 @@ PATH
       mixlib-shellout (>= 3.1.1, < 4.0)
       net-ftp
       net-sftp (>= 2.1.2, < 5.0)
-      ohai (~> 18.0)
+      ohai (>= 18.0, < 20)
       plist (~> 3.2)
       proxifier2 (~> 1.1)
       syslog-logger (~> 1.6)
