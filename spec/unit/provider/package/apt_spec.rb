@@ -248,16 +248,6 @@ describe Chef::Provider::Package::Apt do
       @provider.load_current_resource
     end
 
-    it "raises an exception if a source is specified (CHEF-5113)" do
-      @new_resource.source "pluto"
-      expect(@provider).to receive(:shell_out_compacted!).with(
-        "apt-cache", "policy", get_pkg_name_str(@new_resource.package_name),
-        env: { "DEBIAN_FRONTEND" => "noninteractive" } ,
-        timeout: @timeout
-      ).and_return(@shell_out)
-      expect { @provider.run_action(:install) }.to raise_error(Chef::Exceptions::Package)
-    end
-
     it "downgrades when requested" do
       ubuntu1804downgrade_stubs
       so = instance_double(Mixlib::ShellOut, stdout: "apt 1.6~beta1 (amd64)\notherstuff\n")
@@ -322,6 +312,144 @@ describe Chef::Provider::Package::Apt do
         timeout: @timeout
       ).and_return(real_package)
       expect { @provider.run_action(:install) }.to raise_error(Chef::Exceptions::Package)
+    end
+  end
+
+  context "when a source is specified" do
+    let(:source) { "/tmp/irssi_1.4.5-1_amd64.deb" }
+    let(:source_exists) { true }
+    let(:installed_version) { "(none)" }
+
+    let(:policy) do
+      <<~POLICY
+        irssi:
+          Installed: #{installed_version}
+          Candidate: 0.8.14-1ubuntu4
+          Version table:
+             0.8.14-1ubuntu4 500
+                500 http://us.archive.ubuntu.com/ubuntu/ lucid/main Packages
+      POLICY
+    end
+
+    before do
+      ubuntu1804downgrade_stubs
+      @new_resource.source source
+      allow(::TargetIO::File).to receive(:exist?).and_call_original
+      allow(::TargetIO::File).to receive(:exist?).with(source).and_return(source_exists)
+      allow(@provider).to receive(:shell_out_compacted!).with(
+        "dpkg-deb", "-W", source, timeout: @timeout
+      ).and_return(instance_double(Mixlib::ShellOut, stdout: "irssi\t1.4.5-1\n"))
+      allow(@provider).to receive(:shell_out_compacted!).with(
+        "apt-cache", "policy", "^irssi$",
+        env: { "DEBIAN_FRONTEND" => "noninteractive" },
+        timeout: @timeout
+      ).and_return(instance_double(Mixlib::ShellOut, stdout: policy))
+    end
+
+    def expect_install_of(path)
+      expect(@provider).to receive(:shell_out_compacted!).with(
+        "apt-get", "-q", "-y", "--allow-downgrades", "-o", "Dpkg::Options::=--force-confdef", "-o", "Dpkg::Options::=--force-confold", "install", path,
+        env: { "DEBIAN_FRONTEND" => "noninteractive" },
+        timeout: @timeout
+      )
+    end
+
+    it "uses the version in the file as the candidate version" do
+      @provider.load_current_resource
+      expect(@provider.candidate_version).to eql(["1.4.5-1"])
+      expect(@provider.current_resource.version).to eql([nil])
+    end
+
+    it "installs the file" do
+      expect_install_of(source)
+      @provider.run_action(:install)
+      expect(@new_resource).to be_updated_by_last_action
+    end
+
+    it "uses the package name in the file if the resource has a different name" do
+      @new_resource.package_name "my-irc-client"
+      expect_install_of(source)
+      @provider.run_action(:install)
+      expect(@provider.current_resource.package_name).to eql("irssi")
+    end
+
+    it "installs the file if the requested version is the version in the file" do
+      @new_resource.version "1.4.5-1"
+      expect_install_of(source)
+      @provider.run_action(:install)
+    end
+
+    it "raises an exception if the requested version is not the version in the file" do
+      @new_resource.version "1.4.4-1"
+      expect { @provider.run_action(:install) }.to raise_error(Chef::Exceptions::Package, /version 1\.4\.4-1 was requested, but .* contains version 1\.4\.5-1/)
+    end
+
+    context "with a relative path" do
+      let(:source) { "irssi_1.4.5-1_amd64.deb" }
+
+      it "passes a path to apt-get so that it is not mistaken for a package name" do
+        expect_install_of("./irssi_1.4.5-1_amd64.deb")
+        @provider.run_action(:install)
+      end
+    end
+
+    context "when an older version is installed" do
+      let(:installed_version) { "0.8.14-1ubuntu4" }
+
+      it "does nothing for action :install" do
+        @provider.run_action(:install)
+        expect(@new_resource).not_to be_updated_by_last_action
+      end
+
+      it "installs the file for action :upgrade" do
+        expect_install_of(source)
+        @provider.run_action(:upgrade)
+        expect(@new_resource).to be_updated_by_last_action
+      end
+    end
+
+    context "when the version in the file is installed" do
+      let(:installed_version) { "1.4.5-1" }
+
+      %i{install upgrade}.each do |action|
+        it "does nothing for action :#{action}" do
+          @provider.run_action(action)
+          expect(@new_resource).not_to be_updated_by_last_action
+        end
+      end
+
+      it "looks for the package name in the file when checking for a lock" do
+        @new_resource.package_name "my-irc-client"
+        allow(@provider).to receive(:shell_out_compacted!).with(
+          "apt-mark", "showhold", timeout: @timeout
+        ).and_return(instance_double(Mixlib::ShellOut, stdout: "irssi\n"))
+        @provider.run_action(:lock)
+        expect(@new_resource).not_to be_updated_by_last_action
+      end
+    end
+
+    context "when the file does not exist" do
+      let(:source_exists) { false }
+
+      %i{install upgrade}.each do |action|
+        it "raises an exception for action :#{action}" do
+          expect { @provider.run_action(action) }.to raise_error(Chef::Exceptions::Package, /source file does not exist: #{source}/)
+        end
+      end
+
+      context "and the package is installed" do
+        let(:installed_version) { "1.4.5-1" }
+
+        it "removes the package for action :remove" do
+          expect(@provider).to receive(:shell_out_compacted!).with(
+            "apt-get", "-q", "-y", "remove", "irssi",
+            env: { "DEBIAN_FRONTEND" => "noninteractive" },
+            timeout: @timeout
+          )
+          @provider.run_action(:remove)
+          expect(@new_resource).to be_updated_by_last_action
+        end
+      end
     end
   end
 
