@@ -145,7 +145,7 @@ class Chef
         #
         # @return [String] path to the source file in a form that apt-get accepts
         def source_path
-          ::File.absolute_path?(new_resource.source) ? new_resource.source : "./#{new_resource.source}"
+          new_resource.source.start_with?("/") ? new_resource.source : "./#{new_resource.source}"
         end
 
         # @return [Array<String>] name and version of the package in the source file, empty if there is no such file
